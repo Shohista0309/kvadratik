@@ -306,6 +306,7 @@
       flex-direction: column;
       gap: 28px;
       min-width: 0;
+      overflow-x: auto;
     }
 
     .section-card {
@@ -1080,6 +1081,32 @@
       .plotly-box { height: 370px; }
       .board-stage { height: 380px; }
       .topbar-stats .progress-pill { display: none; }
+    }
+
+    /* === O'ng taraf kesilmasligi uchun to'ldirish === */
+    .section-card,
+    .concept-block,
+    .ped-item,
+    .symbol-table,
+    .example-card,
+    .def-box,
+    .content,
+    .formula-box,
+    .plot-wrap {
+      overflow-x: auto !important;
+      max-width: 100% !important;
+    }
+
+    table {
+      max-width: 100% !important;
+    }
+
+    .symbol-table,
+    .symbol-table th,
+    .symbol-table td {
+      overflow-wrap: break-word !important;
+      word-wrap: break-word !important;
+      max-width: 100% !important;
     }
   </style>
 </head>
