@@ -1,0 +1,3554 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUADRATIC LAB — Kvadratik forma va uni kanonik ko‘rinishga keltirish</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+
+  <!-- MathJax v3 (SVG output with self-contained glyphs for crisp math & PNG export) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        packages: { '[+]': ['ams'] }
+      },
+      svg: {
+        fontCache: 'none'
+      },
+      startup: {
+        ready: () => {
+          MathJax.startup.defaultReady();
+          window.__mathJaxReady = true;
+          if (typeof window.__onMathJaxReady === 'function') {
+            window.__onMathJaxReady();
+          }
+        }
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <!-- Plotly.js for genuine interactive 3D WebGL Visualization & Laboratory -->
+  <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+  <style>
+    :root {
+      --bg-ivory: #F5F0E5;
+      --card-bg: #FFFDF7;
+      --green-primary: #315B46;
+      --green-dark: #203D30;
+      --green-soft: #E5EFE5;
+      --text-main: #26352D;
+      --text-muted: #516359;
+      --border-soft: #D7E0D5;
+      --ivory-deep: #ECE4D2;
+      --gold-soft: #F4EBD4;
+      --gold-border: #D9C491;
+      --err-bg: #FDF0ED;
+      --err-border: #E0A399;
+      --err-text: #943427;
+      --ok-bg: #E7F3EA;
+      --ok-border: #9CC7A8;
+      --ok-text: #1E5436;
+      --shadow-sm: 0 2px 8px rgba(32, 61, 48, 0.05);
+      --shadow-md: 0 10px 28px rgba(32, 61, 48, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-ivory);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--green-dark);
+      line-height: 1.3;
+      margin-top: 0;
+    }
+
+    h1, h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    a { color: var(--green-primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 253, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+      color: var(--card-bg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(49, 91, 70, 0.22);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--green-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green-soft);
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .progress-track {
+      width: 84px;
+      height: 8px;
+      background: #D0DFD1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green-primary);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .xp-pill {
+      background: var(--green-primary);
+      color: var(--card-bg);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Main Shell */
+    .shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      box-shadow: var(--shadow-sm);
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 0 10px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      text-decoration: none;
+    }
+
+    .nav-link.active {
+      background: var(--green-primary);
+      color: var(--card-bg);
+      font-weight: 600;
+    }
+
+    .nav-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(49, 91, 70, 0.12);
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-link.active .nav-num {
+      background: rgba(255, 253, 247, 0.22);
+      color: var(--card-bg);
+    }
+
+    .nav-check {
+      margin-left: auto;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    /* Main Content Column */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 86px;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green-primary);
+      background: var(--green-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: 1.72rem;
+      margin: 0;
+    }
+
+    /* Source vs Extra Badges */
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .badge-source, .badge-extra {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .badge-source {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid #C2D6C3;
+    }
+
+    .badge-extra {
+      background: var(--gold-soft);
+      color: #5C4718;
+      border: 1px solid var(--gold-border);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #203D30 0%, #315B46 65%, #3E6F56 100%);
+      color: var(--card-bg);
+      border: none;
+      padding: 38px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229,239,229,0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      color: var(--card-bg);
+      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: rgba(255, 253, 247, 0.92);
+      font-size: 1.04rem;
+      max-width: 78ch;
+      margin-bottom: 22px;
+    }
+
+    .hero-formula {
+      background: rgba(255, 253, 247, 0.1);
+      border: 1px solid rgba(255, 253, 247, 0.24);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      display: inline-block;
+      color: var(--card-bg);
+      margin-bottom: 22px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--green-primary);
+      color: var(--card-bg);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+      text-decoration: none;
+    }
+
+    .btn-light {
+      background: var(--card-bg);
+      color: var(--green-dark);
+      border-color: var(--border-soft);
+    }
+
+    .btn-light:hover {
+      background: var(--green-soft);
+      text-decoration: none;
+    }
+
+    .btn-soft {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border-color: #C4D6C5;
+    }
+
+    .btn-soft:hover {
+      background: #D4E5D5;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* Callouts & Formula Boxes */
+    .formula-box {
+      background: #FBF8EE;
+      border: 1px solid #DFD7C2;
+      border-left: 5px solid var(--green-primary);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+
+    .def-box {
+      background: var(--green-soft);
+      border: 1px solid #C5D8C6;
+      border-left: 5px solid var(--green-dark);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin: 16px 0;
+    }
+
+    .note-box {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin: 14px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .subcard {
+      background: #FAF7EE;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .subcard h3, .subcard h4 {
+      margin-bottom: 8px;
+      font-size: 1.06rem;
+    }
+
+    /* Concept Blocks (7-step pedagogy) */
+    .concept-block {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 22px;
+      background: #FFFEFA;
+    }
+
+    .concept-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--green-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pedagogy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .ped-item {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .ped-label {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green-primary);
+      margin-bottom: 6px;
+    }
+
+    .ped-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .symbol-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.93rem;
+    }
+
+    .symbol-table th, .symbol-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .symbol-table th {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    /* Worked Examples */
+    .example-card {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      margin-bottom: 22px;
+      overflow: hidden;
+      background: var(--card-bg);
+    }
+
+    .example-header {
+      background: var(--green-soft);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .example-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .diff-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--card-bg);
+      color: var(--green-dark);
+      border: 1px solid var(--border-soft);
+    }
+
+    .example-body {
+      padding: 20px 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .step-row {
+      background: #FAF7EE;
+      border: 1px solid #E2DCCB;
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .step-row-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green-primary);
+      margin-bottom: 4px;
+    }
+
+    /* 3D Visualization & Lab */
+    .plot-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      position: relative;
+    }
+
+    .plotly-box {
+      width: 100%;
+      height: 460px;
+    }
+
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .lab-controls {
+      background: #FAF7EE;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .slider-val {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--green-primary);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green-primary);
+      cursor: pointer;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .lab-readout {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .empty-surface-alert {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Smart Whiteboard */
+    .board-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #FAF7EE;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 10px;
+      border-right: 1px solid var(--border-soft);
+    }
+
+    .tool-group:last-child { border-right: none; padding-right: 0; }
+
+    .tool-btn {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s ease;
+    }
+
+    .tool-btn:hover { background: var(--green-soft); }
+    .tool-btn.active {
+      background: var(--green-primary);
+      color: var(--card-bg);
+      border-color: var(--green-primary);
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #FFFDF7;
+      box-shadow: 0 0 0 1px #B8C4B7;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .color-swatch.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--green-dark);
+    }
+
+    .board-stage {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      background: #FFFDF7;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #boardCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    #boardFormulaLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .board-formula-chip {
+      position: absolute;
+      pointer-events: auto;
+      background: rgba(255, 253, 247, 0.94);
+      border: 1.5px solid var(--green-primary);
+      border-radius: 10px;
+      padding: 8px 28px 8px 12px;
+      box-shadow: 0 4px 12px rgba(32, 61, 48, 0.12);
+      cursor: move;
+      user-select: none;
+      max-width: 90%;
+    }
+
+    .board-formula-chip .chip-del {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: var(--err-bg);
+      color: var(--err-text);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .formula-composer {
+      margin-top: 14px;
+      background: #FAF7EE;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .latex-input {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      background: #FFFFFF;
+      color: var(--text-main);
+      resize: vertical;
+    }
+
+    .formula-preview-box {
+      background: #FFFFFF;
+      border: 1px dashed #B9C8BA;
+      border-radius: 10px;
+      min-height: 76px;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      overflow-x: auto;
+    }
+
+    /* Tabs & Interactive Exercises */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--bg-ivory);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--green-primary);
+      color: var(--card-bg);
+      border-color: var(--green-primary);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .matrix-grid-input {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 66px);
+      gap: 8px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--green-dark);
+      border-right: 3px solid var(--green-dark);
+      border-radius: 12px;
+      background: #FFFFFF;
+      margin: 10px 0;
+    }
+
+    .matrix-cell {
+      width: 66px;
+      height: 42px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 8px;
+      background: #FFFDF7;
+      color: var(--text-main);
+    }
+
+    .matrix-cell.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .matrix-cell.bad { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .feedback.ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); }
+    .feedback.bad { display: block; background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err-text); }
+
+    /* Mini-Game */
+    .game-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-card {
+      background: #FAF7EE;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .match-card:hover:not(:disabled) {
+      border-color: var(--green-primary);
+      background: var(--green-soft);
+    }
+
+    .match-card.selected {
+      border-color: var(--green-dark);
+      background: var(--green-soft);
+      box-shadow: 0 0 0 3px rgba(49, 91, 70, 0.18);
+    }
+
+    .match-card.matched {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      opacity: 0.72;
+      cursor: default;
+    }
+
+    .match-card.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+
+    /* Final Test */
+    .quiz-q {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      background: #FFFEFA;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: var(--bg-ivory);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .quiz-opt:hover { background: var(--green-soft); }
+    .quiz-opt input { accent-color: var(--green-primary); transform: scale(1.15); }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .shell { grid-template-columns: 1fr; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 6px; }
+      .sidebar {
+        display: none;
+        position: fixed;
+        top: 66px;
+        left: 14px;
+        right: 14px;
+        z-index: 95;
+        max-height: 75vh;
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open { display: block; }
+      .lab-layout { grid-template-columns: 1fr; }
+      .formula-composer { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .section-card { padding: 20px 18px; }
+      .grid-2, .grid-3, .pedagogy-grid, .lab-readout, .game-board {
+        grid-template-columns: 1fr;
+      }
+      .plotly-box { height: 370px; }
+      .board-stage { height: 380px; }
+      .topbar-stats .progress-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mundarijani ochish">☰ Mundarija</button>
+        <div class="brand-logo" aria-hidden="true">Q</div>
+        <div class="brand-text">
+          <strong>QUADRATIC LAB</strong>
+          <span>Kvadratik forma va uni kanonik ko‘rinishga keltirish</span>
+        </div>
+      </div>
+
+      <div class="topbar-stats">
+        <div class="progress-pill" title="O‘rganilgan bo‘limlar ulushi">
+          <span>O‘zlashtirish: <span id="progressPct">0%</span></span>
+          <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+        </div>
+        <div class="xp-pill" id="xpBadge">Ball: 0</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- Sidebar Table of Contents -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">Darslik mundarijasi (14 bo‘lim)</div>
+      <ul class="nav-list" id="navList">
+        <li><a class="nav-link active" href="#sec-1"><span class="nav-num">1</span>Mavzu va kirish<span class="nav-check" data-done="sec-1"></span></a></li>
+        <li><a class="nav-link" href="#sec-2"><span class="nav-num">2</span>Darsning maqsadi<span class="nav-check" data-done="sec-2"></span></a></li>
+        <li><a class="nav-link" href="#sec-3"><span class="nav-num">3</span>Reja<span class="nav-check" data-done="sec-3"></span></a></li>
+        <li><a class="nav-link" href="#sec-4"><span class="nav-num">4</span>Boshlang‘ich bilimlar<span class="nav-check" data-done="sec-4"></span></a></li>
+        <li><a class="nav-link" href="#sec-5"><span class="nav-num">5</span>Nazariy qism<span class="nav-check" data-done="sec-5"></span></a></li>
+        <li><a class="nav-link" href="#sec-6"><span class="nav-num">6</span>Asosiy formulalar<span class="nav-check" data-done="sec-6"></span></a></li>
+        <li><a class="nav-link" href="#sec-7"><span class="nav-num">7</span>Ishlangan misollar<span class="nav-check" data-done="sec-7"></span></a></li>
+        <li><a class="nav-link" href="#sec-8"><span class="nav-num">8</span>3D vizualizatsiya<span class="nav-check" data-done="sec-8"></span></a></li>
+        <li><a class="nav-link" href="#sec-9"><span class="nav-num">9</span>Interaktiv 3D laboratoriya<span class="nav-check" data-done="sec-9"></span></a></li>
+        <li><a class="nav-link" href="#sec-10"><span class="nav-num">10</span>Aqlli matematik doska<span class="nav-check" data-done="sec-10"></span></a></li>
+        <li><a class="nav-link" href="#sec-11"><span class="nav-num">11</span>Mustaqil mashqlar<span class="nav-check" data-done="sec-11"></span></a></li>
+        <li><a class="nav-link" href="#sec-12"><span class="nav-num">12</span>Interaktiv mini-o‘yin<span class="nav-check" data-done="sec-12"></span></a></li>
+        <li><a class="nav-link" href="#sec-13"><span class="nav-num">13</span>Yakuniy test<span class="nav-check" data-done="sec-13"></span></a></li>
+        <li><a class="nav-link" href="#sec-14"><span class="nav-num">14</span>Xulosa<span class="nav-check" data-done="sec-14"></span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Textbook Content -->
+    <main class="content">
+
+      <!-- 1. MAVZU NOMI VA QISQACHA KIRISH -->
+      <section class="section-card hero" id="sec-1">
+        <div class="badge-row">
+          <span class="badge-source" style="background:rgba(255,253,247,0.16);color:#FFFDF7;border-color:rgba(255,253,247,0.3);">📘 Manba: 2-BOB, 2.1 (21-amaliy mashg‘ulot, 19–24-betlar)</span>
+          <span class="badge-extra" style="background:rgba(244,235,212,0.2);color:#FFF8E6;border-color:rgba(244,235,212,0.35);">💡 Interaktiv o‘z-o‘zini o‘qitish darsligi</span>
+        </div>
+        <h1>Kvadratik forma va uni kanonik ko‘rinishga keltirish</h1>
+        <p>
+          <strong>QUADRATIC LAB</strong> — universitet talabalari uchun o‘qituvchisiz ham mustaqil o‘rganishga moslashtirilgan interaktiv matematik darslik. Bu yerda har bir tushuncha avval sodda o‘zbek tilida tushuntiriladi, so‘ngra manba qo‘llanmadagi aniq ta'rif va formulalar beriladi, haqiqiy 3D fazoda tajriba qilinadi va aqlli doskada mustahkamlash mumkin bo‘ladi.
+        </p>
+        <div class="hero-formula">
+          $$\varphi(x_1,\dots,x_n) = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij}x_i x_j = X^T A X \quad \xrightarrow{X = QY} \quad \varphi = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2$$
+        </div>
+        <div class="hero-actions">
+          <a href="#sec-5" class="btn btn-light">Nazariyani boshlash ↓</a>
+          <a href="#sec-9" class="btn btn-soft">3D Laboratoriyaga o‘tish →</a>
+          <a href="#sec-10" class="btn btn-soft">Aqlli doskani ochish ✎</a>
+        </div>
+      </section>
+
+      <!-- 2. DARSNING MAQSADI -->
+      <section class="section-card" id="sec-2">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">2-bo‘lim</span>
+            <h2>Darsning maqsadi</h2>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge-extra">💡 Qo‘shimcha tushuntirish: o‘quv maqsadlari</span>
+        </div>
+        <p>Ushbu darslikni to‘liq o‘qib va barcha mashqlarni bajarib chiqqaningizdan so‘ng siz quyidagilarni mustaqil bajara olasiz:</p>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>1. Algebraviy ko‘rinishdan matritsaga o‘tish</h3>
+            <p>Har qanday ikkinchi darajali bir jinsli ko‘phad (kvadratik forma) uchun uning <strong>simmetrik matritsasi</strong> $A = (a_{ij})$ ni xatosiz tuzish va $\varphi = X^T A X$ shaklida yozish.</p>
+          </div>
+          <div class="subcard">
+            <h3>2. Kanonik ko‘rinishga keltirish</h3>
+            <p>Aralash $x_i x_j$ hadlarni yo‘qotib, formani faqat kvadratlardan iborat $\lambda_1 y_1^2 + \dots + \lambda_n y_n^2$ ko‘rinishga ikki usulda keltirish: <strong>Ortogonal almashtirish</strong> va <strong>Lagranj (to‘liq kvadrat ajratish)</strong>.</p>
+          </div>
+          <div class="subcard">
+            <h3>3. Ishorani tekshirish (Silvestr mezoni)</h3>
+            <p>Xos sonlarni hisoblamasdan turib, faqat bosh burchak minorlari $\Delta_1, \Delta_2, \dots, \Delta_n$ orqali forma <strong>musbat aniqlangan</strong>, <strong>manfiy aniqlangan</strong> yoki <strong>aniqlanmagan</strong> ekanini aniqlash.</p>
+          </div>
+          <div class="subcard">
+            <h3>4. Fazoda ko‘rish va amaliy qo‘llash</h3>
+            <p>Kvadratik formaning 3D geometrik shaklini (ellipsoid, paraboloid, giperboloid) tushunish hamda uning axborot xavfsizligi (Mahalanobis masofasi, panjara kriptografiyasi, xavf optimallash) dagi o‘rnini anglash.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. REJA -->
+      <section class="section-card" id="sec-3">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">3-bo‘lim</span>
+            <h2>Dars rejasi</h2>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge-source">📘 Manba ketma-ketligi: 2.1 → 2.1.1 → 2.1.2 → 2.1.3 → 2.1.4</span>
+        </div>
+        <div class="grid-3">
+          <div class="subcard">
+            <h4>1-bosqich. Asosiy tushuncha</h4>
+            <p>Kvadratik forma nima? 1, 2 va $n$ o‘zgaruvchili holatlar, simmetrik matritsa $A$ va $X^T A X$ yozuvi (Manba: 19-bet).</p>
+          </div>
+          <div class="subcard">
+            <h4>2-bosqich. Kanonik ko‘rinish</h4>
+            <p>Aralash hadlardan qutulish: Ortogonal almashtirish ($X=QY$) va Lagranj usuli (Manba: 20-bet).</p>
+          </div>
+          <div class="subcard">
+            <h4>3-bosqich. Ishora va Silvestr mezoni</h4>
+            <p>Musbat aniqlangan, manfiy aniqlangan va ishorasi aniqlanmagan formalar. Bosh burchak minorlari (Manba: 20–21-bet).</p>
+          </div>
+          <div class="subcard">
+            <h4>4-bosqich. Amaliy qo‘llanish</h4>
+            <p>Axborot xavfsizligi: Mahalanobis masofasi, Gram matritsasi va optimallash (Manba: 21-bet).</p>
+          </div>
+          <div class="subcard">
+            <h4>5-bosqich. 3D Lab va Doska</h4>
+            <p>Sirtlarni 3D fazoda aylantirish, parametrlarni o‘zgartirish va aqlli doskada yechim yozish.</p>
+          </div>
+          <div class="subcard">
+            <h4>6-bosqich. Mashq, o‘yin va test</h4>
+            <p>Manbadagi mashqlar (2.1.4), xatoni topish, moslashtirish o‘yini va 12 savolli yakuniy test.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. KERAKLI BOSHLANG'ICH BILIMLAR -->
+      <section class="section-card" id="sec-4">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">4-bo‘lim</span>
+            <h2>Kerakli boshlang‘ich bilimlar</h2>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge-source">📘 Manba (1.2 va 1.3-mashg‘ulotlar, 8–14-betlar)</span>
+          <span class="badge-extra">💡 Sodda eslatmalar</span>
+        </div>
+        <p>Kvadratik formani qiynalmasdan o‘rganish uchun atigi 5 ta oddiy tushunchani eslab olish kifoya. Har biri oldin oddiy tilda berilgan:</p>
+
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>1. Transponirlash ($X^T$ va $A^T$) va Simmetrik matritsa</h3>
+            <p><strong>Oddiy tilda:</strong> Transponirlash — matritsaning satrlarini ustunlarga, ustunlarini esa satrlarga aylantirishdir. Agar ustun vektor $X = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}$ bo‘lsa, uning transponirlangani satr vektor $X^T = (x_1, x_2)$ bo‘ladi.</p>
+            <p><strong>Simmetrik matritsa:</strong> Bosh diagonaliga nisbatan "ko‘zgudek" teng bo‘lgan kvadrat matritsa: $A^T = A$, ya'ni har doim $a_{ij} = a_{ji}$.</p>
+            <div class="formula-box">$$A = \begin{pmatrix} 1 & 2 \\ 2 & 5 \end{pmatrix} \implies A^T = \begin{pmatrix} 1 & 2 \\ 2 & 5 \end{pmatrix} = A$$</div>
+          </div>
+
+          <div class="subcard">
+            <h3>2. Determinant ($\det A$)</h3>
+            <p><strong>Oddiy tilda:</strong> Kvadrat matritsaga mos keladigan bitta son. $2\times 2$ matritsada u "bosh diagonal ko‘paytmasidan ikkinchi diagonal ko‘paytmasini ayirish" bilan topiladi.</p>
+            <div class="formula-box">$$\det \begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$$</div>
+            <p>Silvestr mezonida biz kichik burchak determinantlarini — <strong>bosh burchak minorlari</strong>ni hisoblaymiz.</p>
+          </div>
+
+          <div class="subcard">
+            <h3>3. Xos son ($\lambda$) va xos vektor ($x$)</h3>
+            <p><span class="badge-source">📘 Manba: Ta‘rif 1.2.1, 8-bet</span></p>
+            <p><strong>Oddiy tilda:</strong> Matritsa $A$ vektor $x$ ga ko‘paytirilganda, odatda vektor ham buriladi, ham cho‘ziladi. Lekin shunday maxsus yo‘nalishlar (vektorlar) borki, ularga $A$ ta'sir qilganda yo‘nalishi o‘zgarmaydi — faqat $\lambda$ marta cho‘ziladi yoki qisqaradi!</p>
+            <div class="formula-box">$$Ax = \lambda x \quad (x \neq 0), \qquad \det(A - \lambda E) = 0$$</div>
+            <p><strong>Manba xossasi (9-bet):</strong> Haqiqiy simmetrik matritsaning xos sonlari doimo <strong>haqiqiy</strong>, turli xos sonlarga mos xos vektorlari esa o‘zaro <strong>ortogonal</strong> (perpendikulyar, ya'ni skalyar ko‘paytmasi $0$) bo‘ladi.</p>
+          </div>
+
+          <div class="subcard">
+            <h3>4. Normallangan vektor va Ortogonal matritsa ($Q$)</h3>
+            <p><span class="badge-source">📘 Manba: Teorema 1.3.1, 13-bet</span></p>
+            <p><strong>Oddiy tilda:</strong> Vektorni <strong>normallash</strong> — uni o‘z uzunligiga bo‘lib, uzunligini $1$ ga teng qilish demakdir: $q = \frac{v}{\|v\|}$, bu yerda $\|v\| = \sqrt{v_1^2 + \dots + v_n^2}$.</p>
+            <p>Agar $Q$ matritsaning ustunlari uzunligi $1$ ga teng va o‘zaro perpendikulyar vektorlar bo‘lsa, $Q$ <strong>ortogonal matritsa</strong> deyiladi. Uning ajoyib xossasi: teskari matritsasi oddiygina transponirlanganiga teng!</p>
+            <div class="formula-box">$$Q^{-1} = Q^T, \qquad Q^T Q = E, \qquad Q^T A Q = D = \begin{pmatrix} \lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n \end{pmatrix}$$</div>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>5. To‘liq kvadrat ajratish formulasi:</strong> Maktab algebrasidan tanish $(a \pm b)^2 = a^2 \pm 2ab + b^2$ ayniyatining teskarisi: $x^2 + px = \left(x + \frac{p}{2}\right)^2 - \left(\frac{p}{2}\right)^2$. Bu Lagranj usulining asosiy qurolidir.
+        </div>
+      </section>
+
+      <!-- 5. NAZARIY QISM -->
+      <section class="section-card" id="sec-5">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">5-bo‘lim — Asosiy nazariya</span>
+            <h2>Nazariy qism: Sodda tushuntirishdan ilmiy ta'rifgacha</h2>
+          </div>
+        </div>
+        <p>Har bir yangi tushuncha 7 ta aniq qadamda berilgan: <em>Bu nima? → Oddiy misol → Matematik ta'rifi → Formulasi → Belgilar izohi → Nima uchun kerak? → Qanday ishlatiladi?</em></p>
+
+        <!-- 5.1 Kvadratik forma -->
+        <article class="concept-block">
+          <div class="concept-title">
+            <span>5.1. Kvadratik forma va uning simmetrik matritsasi</span>
+            <span class="badge-source">📘 Manba: Ta‘rif 2.1.1, Eslatma 2.1.1 (19-bet)</span>
+          </div>
+
+          <div class="pedagogy-grid">
+            <div class="ped-item">
+              <span class="ped-label">1. Bu nima?</span>
+              <p><strong>Kvadratik forma</strong> — har bir hadi aniq 2-darajali bo‘lgan ko‘phad (ya'ni faqat $x_i^2$ kvadratlar va $x_i x_j$ juft ko‘paytmalar qatnashadigan ifoda). Unda $x_1$ ning o‘zi (1-daraja) yoki erkin son ($+5$ kabi 0-daraja) bo‘lmaydi — shuning uchun u <em>bir jinsli</em> (barcha hadlari bir xil 2-darajali) deyiladi.</p>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">2. Bosqichma-bosqich oddiy misol (1 → 2 → n o‘zgaruvchi)</span>
+              <p><span class="badge-extra">💡 Qo‘shimcha tushuntirish</span></p>
+              <p><strong>1 o‘zgaruvchili:</strong> $\varphi(x) = 3x^2$. Bu eng sodda parabola formulasi — faqat $x^2$ bor.</p>
+              <p><strong>2 o‘zgaruvchili:</strong> $\varphi(x_1, x_2) = 2x_1^2 + 4x_1 x_2 + 5x_2^2$. Endi $x_1^2$ va $x_2^2$ dan tashqari aralash had $4x_1 x_2$ paydo bo‘ldi.</p>
+              <p><strong>3 o‘zgaruvchili (Manba Misol 2.1.1):</strong> $\varphi = x_1^2 + 2x_2^2 - 3x_3^2 + 4x_1 x_2 - 6x_2 x_3$.</p>
+            </div>
+
+            <div class="ped-item full">
+              <span class="ped-label">3. Matematik ta'rifi va 4. Formulasi</span>
+              <div class="def-box">
+                <p><span class="badge-source">📘 Manba (Ta‘rif 2.1.1, 19-bet)</span> $n$ ta o‘zgaruvchining <strong>kvadratik formasi</strong> deb</p>
+                $$\varphi(x_1, \dots, x_n) = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij}x_i x_j, \qquad a_{ij} = a_{ji},$$
+                <p>ko‘rinishidagi ikkinchi darajali bir jinsli ko‘phadga aytiladi. $A = (a_{ij})$ simmetrik matritsa <strong>formaning matritsasi</strong>; matritsa ko‘rinishida:</p>
+                $$\varphi(X) = X^T A X.$$
+              </div>
+              <p><span class="badge-extra">💡 Formula qanday hosil bo‘lishini ko‘ramiz (2 o‘zgaruvchida):</span></p>
+              <div class="formula-box">
+                $$X^T A X = \begin{pmatrix} x_1 & x_2 \end{pmatrix} \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} x_1 & x_2 \end{pmatrix} \begin{pmatrix} a_{11}x_1 + a_{12}x_2 \\ a_{21}x_1 + a_{22}x_2 \end{pmatrix} = a_{11}x_1^2 + \underbrace{(a_{12}+a_{21})}_{2a_{12}}x_1 x_2 + a_{22}x_2^2$$
+              </div>
+              <p>Ana shu sababli $x_1 x_2$ oldidagi koeffitsiyent $a_{12} + a_{21} = 2a_{12}$ bo‘lib chiqadi! Shu bois matritsa tuzganda $x_i x_j$ oldidagi sonni teng ikkiga bo‘lib, $a_{ij}$ va $a_{ji}$ kataklariga yozamiz (<strong>Eslatma 2.1.1</strong>).</p>
+            </div>
+
+            <div class="ped-item full">
+              <span class="ped-label">5. Formuladagi har bir belgining ma'nosi</span>
+              <table class="symbol-table">
+                <thead><tr><th>Belgi</th><th>Nima deb o‘qiladi / Nimani anglatadi?</th></tr></thead>
+                <tbody>
+                  <tr><td>$\varphi(x_1,\dots,x_n)$</td><td>"Fi" — o‘zgaruvchilarga bog‘liq bo‘lgan son qiymat qaytaruvchi kvadratik forma funksiyasi.</td></tr>
+                  <tr><td>$\sum_{i=1}^n \sum_{j=1}^n$</td><td>Ikki karra yig‘indi belgisi: $i$ ham $1$ dan $n$ gacha, $j$ ham $1$ dan $n$ gacha barcha juftliklar bo‘yicha qo‘shish.</td></tr>
+                  <tr><td>$X = (x_1, \dots, x_n)^T$</td><td>O‘zgaruvchilar ustun vektori ($n \times 1$ o‘lchamli); $X^T$ esa uning transponirlangan satr ko‘rinishi ($1 \times n$).</td></tr>
+                  <tr><td>$A = (a_{ij})$</td><td>Formaning $n \times n$ o‘lchamli simmetrik matritsasi ($a_{ij} = a_{ji}$).</td></tr>
+                  <tr><td>$a_{ii}$</td><td>Diagonal element: $x_i^2$ hadining to‘g‘ridan-to‘g‘ri koeffitsiyenti.</td></tr>
+                  <tr><td>$a_{ij} \ (i \neq j)$</td><td>Diagonaldan tashqari element: $x_i x_j$ hadining koeffitsiyentining <strong>yarmiga</strong> teng.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">6. Nima uchun bu tushuncha kerak?</span>
+              <p>Ko‘p o‘zgaruvchili funksiyalar minimumini topish (masalan, mashinali o‘qitishda xatolik sirtini o‘rganish), sirtlarning shaklini aniqlash va statistik tarqoqlikni o‘lchashda ifodani matritsa $A$ ga o‘tkazish barcha hisoblarni bitta standart chiziqli algebra tiliga olib keladi.</p>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">7. Qanday ishlatiladi?</span>
+              <p>Berilgan ko‘phaddan $A$ matritsa tuziladi: kvadrat hadlar koeffitsiyentlari bosh diagonalga, aralash $x_i x_j$ koeffitsiyentlarining yarmi esa $(i,j)$ va $(j,i)$ o‘rinlarga yoziladi. Yo‘q had o‘rniga $0$ qo‘yiladi.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5.2 Kanonik ko'rinish -->
+        <article class="concept-block">
+          <div class="concept-title">
+            <span>5.2. Kanonik ko‘rinish va Ortogonal almashtirish usuli</span>
+            <span class="badge-source">📘 Manba: Ta‘rif 2.1.2, Teorema 2.1.1 (20-bet)</span>
+          </div>
+
+          <div class="pedagogy-grid">
+            <div class="ped-item">
+              <span class="ped-label">1. Bu nima?</span>
+              <p><strong>Kanonik ko‘rinish</strong> — kvadratik formaning eng sodda, "tozalangan" shakli bo‘lib, unda barcha aralash $x_i x_j$ ($i \neq j$) hadlar yo‘qoladi va faqat yangi o‘zgaruvchilarning kvadratlari ($\lambda_1 y_1^2 + \lambda_2 y_2^2 + \dots + \lambda_n y_n^2$) qoladi.</p>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">2. Hayotiy / geometrik misol</span>
+              <p><span class="badge-extra">💡 Qo‘shimcha tushuntirish</span></p>
+              <p>Tekislikda qiyshayib turgan ellipsni tasavvur qiling (masalan, $2x^2 + 4xy + 5y^2 = 6$). $4xy$ hadi borligi uchun uning o‘qlari $Ox$ va $Oy$ ga parallel emas. Agar koordinata o‘qlarini ellipsning o‘z simmetriya o‘qlari bilan ustma-ust tushguncha bursak ($x,y \to y_1,y_2$), tenglama $y_1^2 + 6y_2^2 = 6$ kabi oddiy ellipsga aylanadi!</p>
+            </div>
+
+            <div class="ped-item full">
+              <span class="ped-label">3. Matematik ta'rifi va 4. Formulasi</span>
+              <div class="def-box">
+                <p><span class="badge-source">📘 Manba (Ta‘rif 2.1.2 va Teorema 2.1.1, 20-bet)</span></p>
+                <p>Faqat o‘zgaruvchilar kvadratlaridan iborat</p>
+                $$\varphi = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2$$
+                <p>ko‘rinish <strong>kanonik ko‘rinish</strong> deyiladi. <strong>Teorema 2.1.1 (Ortogonal almashtirish usuli):</strong> Har qanday kvadratik forma $X = QY$ ortogonal almashtirish bilan kanonik ko‘rinishga keltiriladi; bunda $\lambda_i$ — $A$ ning xos sonlari, $Q$ ning ustunlari — normallangan xos vektorlar.</p>
+              </div>
+              <p><span class="badge-extra">💡 Formula nega ishlaydi?</span> Agar $X = QY$ bo‘lsa, u holda $X^T = (QY)^T = Y^T Q^T$. Buni $\varphi = X^T A X$ ga qo‘ysak:</p>
+              <div class="formula-box">
+                $$\varphi = Y^T (Q^T A Q) Y = Y^T D Y = \begin{pmatrix} y_1 & \dots & y_n \end{pmatrix} \begin{pmatrix} \lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n \end{pmatrix} \begin{pmatrix} y_1 \\ \vdots \\ y_n \end{pmatrix} = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2$$
+              </div>
+            </div>
+
+            <div class="ped-item full">
+              <span class="ped-label">5. Formuladagi har bir belgining ma'nosi</span>
+              <table class="symbol-table">
+                <thead><tr><th>Belgi</th><th>Ma'nosi</th></tr></thead>
+                <tbody>
+                  <tr><td>$y_1, y_2, \dots, y_n$</td><td>Yangi koordinatalar (burilgan asosiy o‘qlar bo‘yicha koordinatalar).</td></tr>
+                  <tr><td>$\lambda_1, \dots, \lambda_n$</td><td>("Lyambda") — $A$ matritsaning xarakteristik tenglama $\det(A-\lambda E)=0$ dan topiladigan xos sonlari.</td></tr>
+                  <tr><td>$Q$</td><td>Ustunlari $A$ ning o‘zaro ortogonal va uzunligi $1$ ga teng (normallangan) xos vektorlaridan tuzilgan ortogonal matritsa.</td></tr>
+                  <tr><td>$D$</td><td>Bosh diagonalida $\lambda_1, \dots, \lambda_n$ turgan diagonal matritsa ($D = Q^T A Q$).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">6. Nima uchun kerak?</span>
+              <p>Ortogonal almashtirish fazodagi masofa va burchaklarni saqlab qoladi (shakl cho‘zilmaydi va buzilmaydi, faqat buriladi). Shuning uchun u egri chiziq va sirtlarning haqiqiy o‘lchamlarini (yarim o‘qlarini) topishda va PCA (bosh komponentalar tahlili) da ajralmas usuldir.</p>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">7. Qanday ishlatiladi? (4 qadam)</span>
+              <ol style="margin:0;padding-left:18px;">
+                <li>$A$ simmetrik matritsa tuziladi.</li>
+                <li>$\det(A - \lambda E) = 0$ dan $\lambda_1, \dots, \lambda_n$ topiladi.</li>
+                <li>Har bir $\lambda_i$ uchun xos vektor topilib, normallanadi ($q^{(i)} = v^{(i)}/\|v^{(i)}\|$) va $Q$ matritsaga ustun qilib joylanadi.</li>
+                <li>$X = QY$ almashtirish yozilib, natija $\varphi = \sum \lambda_i y_i^2$ olinadi.</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5.3 Lagranj usuli -->
+        <article class="concept-block">
+          <div class="concept-title">
+            <span>5.3. Lagranj usuli (to‘liq kvadrat ajratish)</span>
+            <span class="badge-source">📘 Manba: Lagranj usuli, Misol 2.1.3 (20-bet)</span>
+          </div>
+
+          <div class="pedagogy-grid">
+            <div class="ped-item">
+              <span class="ped-label">1. Bu nima?</span>
+              <p>Xos son va kubik tenglamalar yechmasdan, oddiy maktab formulasi $(a+b)^2$ yordamida o‘zgaruvchilarni bittama-bitta to‘liq kvadrat ichiga "yig‘ib olish" usuli.</p>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">2. Oddiy misol</span>
+              <p>Agar $\varphi = x_1^2 + 4x_1 x_2 + 5x_2^2$ bo‘lsa, $x_1^2 + 4x_1 x_2$ qismiga $+4x_2^2$ kerak — uni $5x_2^2$ dan "qarz" olamiz: $(x_1 + 2x_2)^2 + x_2^2$. Endi $y_1 = x_1 + 2x_2, y_2 = x_2$ desak, $\varphi = y_1^2 + y_2^2$!</p>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">3–4. Matematik qoidasi</span>
+              <p>Agar $x_k^2$ hadi mavjud bo‘lsa ($a_{kk} \neq 0$), $x_k$ qatnashgan barcha hadlar bitta to‘liq kvadratga ajratiladi; qolgan hadlarda esa $x_k$ endi mutlaqo qatnashmaydi. Agar kvadrat had bo‘lmasa (masalan, $2x_1 x_2$), $x_1 = z_1 + z_2, \ x_2 = z_1 - z_2$ almashtirish $2(z_1^2 - z_2^2)$ kvadratlarni paydo qiladi.</p>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">6–7. Nima uchun kerak va qachon ishlatiladi?</span>
+              <p>Kattagina $3\times 3$ yoki $4\times 4$ matritsalarda xarakteristik tenglama murakkab bo‘lganda Lagranj usuli juda tez natija beradi. Muhim eslatma: Lagranj almashtirishi ortogonal bo‘lishi shart emas (ya'ni koeffitsiyentlar xos sonlardan farqli bo‘lishi mumkin), lekin musbat, manfiy va nol koeffitsiyentlar <strong>soni</strong> doimo o‘zgarmas qoladi (Inersiya qonuni).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5.4 Ishorasi aniqlangan formalar va Silvestr mezoni -->
+        <article class="concept-block">
+          <div class="concept-title">
+            <span>5.4. Ishorasi aniqlangan formalar va Silvestr mezoni</span>
+            <span class="badge-source">📘 Manba: Ta‘rif 2.1.3, Teorema 2.1.2 (20–21-betlar)</span>
+          </div>
+
+          <div class="pedagogy-grid">
+            <div class="ped-item">
+              <span class="ped-label">1. Bu nima?</span>
+              <p>O‘zgaruvchilarga noldan boshqa istalgan haqiqiy sonlarni qo‘yganimizda kvadratik forma qanday ishora qabul qilishiga qarab formaning "fe'l-atvori" aniqlanadi: har doim musbatmi, har doim manfiymi yoki ba'zan musbat, ba'zan manfiymi?</p>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">2. Oddiy misol</span>
+              <p><span class="badge-extra">💡 Qo‘shimcha tushuntirish</span></p>
+              <ul style="margin:0;padding-left:18px;">
+                <li>$\varphi = x_1^2 + 2x_2^2$: har doim $\ge 0$, faqat $(0,0)$ da $0$. Demak, <strong>musbat aniqlangan</strong> (piyola tubi).</li>
+                <li>$\varphi = -x_1^2 - 3x_2^2$: noldan farqli nuqtalarda har doim $< 0$. Demak, <strong>manfiy aniqlangan</strong> (ag‘darilgan piyola).</li>
+                <li>$\varphi = x_1^2 - x_2^2$: $(2,0)$ da $+4 > 0$, $(0,2)$ da $-4 < 0$. Demak, <strong>ishorasi aniqlanmagan</strong> (egar shakli).</li>
+              </ul>
+            </div>
+
+            <div class="ped-item full">
+              <span class="ped-label">3. Matematik ta'rifi va 4. Silvestr mezoni formulasi</span>
+              <div class="def-box">
+                <p><span class="badge-source">📘 Manba (Ta‘rif 2.1.3 va Teorema 2.1.2, 21-bet)</span></p>
+                <p>Agar barcha $X \neq 0$ uchun $\varphi(X) > 0$ bo‘lsa, forma <strong>musbat aniqlangan</strong>; $\varphi(X) < 0$ bo‘lsa <strong>manfiy aniqlangan</strong>; turli ishorali qiymatlar qabul qilsa, <strong>ishorasi aniqlanmagan</strong> deyiladi.</p>
+                <p><strong>Teorema 2.1.2 (Silvestr mezoni):</strong> Forma musbat aniqlangan bo‘lishi uchun matritsaning barcha bosh burchak minorlari musbat bo‘lishi zarur va yetarli:</p>
+                $$\Delta_1 = a_{11} > 0, \qquad \Delta_2 = \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} > 0, \quad \dots, \quad \Delta_n = \det A > 0.$$
+                <p>Manfiy aniqlanganlik uchun minorlar ishorasi almashinib kelishi kerak: $\Delta_1 < 0, \ \Delta_2 > 0, \ \Delta_3 < 0, \dots$</p>
+              </div>
+            </div>
+
+            <div class="ped-item full">
+              <span class="ped-label">5. Formuladagi har bir belgining ma'nosi</span>
+              <table class="symbol-table">
+                <thead><tr><th>Belgi</th><th>Ma'nosi</th></tr></thead>
+                <tbody>
+                  <tr><td>$X \neq 0$</td><td>Kamida bitta koordinatasi noldan farqli bo‘lgan vektor (faqat $(0,0,\dots,0)$ chiqarib tashlanadi).</td></tr>
+                  <tr><td>$\Delta_k$</td><td>("Delta $k$") — $A$ matritsaning yuqori chap burchagidan ajratib olingan $k \times k$ o‘lchamli qism-matritsaning determinanti ($k$-bosh burchak minori).</td></tr>
+                  <tr><td>$\Delta_1 = a_{11}$</td><td>1-minor: eng yuqori chapdagi bitta son.</td></tr>
+                  <tr><td>$\Delta_n = \det A$</td><td>Oxirgi minor: butun $A$ matritsaning determinanti.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">6. Nima uchun kerak?</span>
+              <p>Optimallashtirishda kritik nuqta haqiqiy <strong>minimum</strong> ekanini ($>0$) yoki <strong>maksimum</strong> ekanini ($<0$) tekshirishda xos sonlarni topish shart emas — oddiygina 2-3 ta determinant hisoblash yetarli!</p>
+            </div>
+
+            <div class="ped-item">
+              <span class="ped-label">7. Diqqat! Keng tarqalgan xato</span>
+              <p><span class="badge-extra">💡 Muhim ogohlantirish:</span> Manfiy aniqlanganlikda barcha minorlar manfiy bo‘lib ketmaydi — ular <strong>almashinadi</strong>: $\Delta_1 < 0$ (toq o‘lcham), $\Delta_2 > 0$ (juft o‘lcham, chunki ikki manfiy son ko‘paytmasidek musbat!), $\Delta_3 < 0$. Agar birorta minor $0$ ga teng bo‘lsa (masalan $\Delta_2=0$), qat'iy musbat yoki manfiy aniqlangan bo‘lmaydi.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5.5 Axborot xavfsizligi -->
+        <article class="concept-block">
+          <div class="concept-title">
+            <span>5.5. Kvadratik formalarning axborot xavfsizligi va amaliyotda qo‘llanilishi</span>
+            <span class="badge-source">📘 Manba: 2.1.3-bo‘lim (21-bet)</span>
+          </div>
+          <div class="grid-3">
+            <div class="subcard">
+              <h4>1. Mahalanobis masofasi</h4>
+              <p>Anomaliyalarni aniqlashda kuzatuv $x$ ning normal profil $\mu$ dan "statistik" masofasi:</p>
+              <div class="formula-box">$$d^2 = (x-\mu)^T \Sigma^{-1} (x-\mu)$$</div>
+              <p>Bu musbat aniqlangan kvadratik forma ($\Sigma$ — kovariatsiya matritsasi). Kanonik ko‘rinishga keltirish (PCA) xususiyatlarni o‘zaro bog‘liq bo‘lmagan yangi koordinatalarga o‘tkazadi.</p>
+            </div>
+            <div class="subcard">
+              <h4>2. Panjara kriptografiyasi</h4>
+              <p>Post-kvant kriptografiyada panjara bazisi $B$ uchun Gram matritsasi $G = B^T B$ musbat aniqlangan kvadratik formani beradi:</p>
+              <div class="formula-box">$$\|Bk\|^2 = k^T G k$$</div>
+              <p>Eng qisqa vektor masalasi (SVP) — bu formaning noldan farqli butun nuqtalardagi minimumini topishdir.</p>
+            </div>
+            <div class="subcard">
+              <h4>3. Optimallash va xavf baholash</h4>
+              <p>Portfel yoki tizim xavfini baholashda</p>
+              <div class="formula-box">$$R(w) = w^T \Sigma w$$</div>
+              <p>kvadratik formasi minimallashtiriladi; uning musbat aniqlanganligi yagona global minimum mavjudligini kafolatlaydi.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 6. ASOSIY FORMULALAR -->
+      <section class="section-card" id="sec-6">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">6-bo‘lim</span>
+            <h2>Asosiy formulalar to‘plami</h2>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge-source">📘 Manba: 2.1-mashg‘ulot asosiy formulalari</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="formula-box">
+            <strong>1. Kvadratik forma va matritsali yozuv:</strong>
+            $$\varphi(x_1,\dots,x_n) = \sum_{i=1}^n \sum_{j=1}^n a_{ij}x_i x_j = X^T A X, \qquad a_{ij}=a_{ji}$$
+            <small>Diagonal: $a_{ii} = \text{koef}(x_i^2)$; tashqari: $a_{ij} = \frac{1}{2}\text{koef}(x_i x_j)$.</small>
+          </div>
+
+          <div class="formula-box">
+            <strong>2. Kanonik ko‘rinish va Ortogonal almashtirish:</strong>
+            $$\varphi = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2, \qquad X = Q Y, \quad Q^T A Q = D$$
+            <small>$\lambda_i$ — xos sonlar; $Q$ ustunlari — normallangan xos vektorlar ($Q^T Q = E$).</small>
+          </div>
+
+          <div class="formula-box">
+            <strong>3. Xarakteristik tenglama va xos vektor:</strong>
+            $$\det(A - \lambda E) = 0, \qquad (A - \lambda_k E)v^{(k)} = 0, \qquad q^{(k)} = \frac{v^{(k)}}{\|v^{(k)}\|}$$
+            <small>Tekshiruv xossalari: $\sum \lambda_i = \operatorname{tr} A$, $\prod \lambda_i = \det A$.</small>
+          </div>
+
+          <div class="formula-box">
+            <strong>4. Silvestr mezoni (bosh burchak minorlari):</strong>
+            $$\text{Musbat: } \Delta_1>0, \ \Delta_2>0, \ \dots, \ \Delta_n>0$$
+            $$\text{Manfiy: } \Delta_1<0, \ \Delta_2>0, \ \Delta_3<0, \ \dots, \ (-1)^n\Delta_n>0$$
+            <small>Boshqa hollarda (minorlar $0$ ga teng bo‘lmagan aralash ishorada) — ishorasi aniqlanmagan.</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ISHLANGAN AMALIY MISOLLAR -->
+      <section class="section-card" id="sec-7">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">7-bo‘lim</span>
+            <h2>Ishlangan amaliy misollar (osondan murakkabga)</h2>
+          </div>
+        </div>
+        <p>Har bir misol 8 ta qat'iy bosqichda yechilgan va oxirida albatta natija tekshirilgan.</p>
+
+        <!-- Misol 1 -->
+        <div class="example-card">
+          <div class="example-header">
+            <h3>Misol 1. Kvadratik formaning simmetrik matritsasini tuzish <span class="badge-source">📘 Manba: Misol 2.1.1 (19-bet)</span></h3>
+            <span class="diff-badge">Daraja: Oson</span>
+          </div>
+          <div class="example-body">
+            <div class="step-row"><div class="step-row-title">1. Masalaning sharti</div>$\varphi(x_1,x_2,x_3) = x_1^2 + 2x_2^2 - 3x_3^2 + 4x_1 x_2 - 6x_2 x_3$ kvadratik formasining simmetrik matritsasini tuzing.</div>
+            <div class="step-row"><div class="step-row-title">2. Berilganlar</div>$n = 3$ ta o‘zgaruvchi; kvadrat hadlar koeffitsiyentlari: $x_1^2 \to 1$, $x_2^2 \to 2$, $x_3^2 \to -3$. Aralash hadlar: $x_1 x_2 \to 4$, $x_1 x_3 \to 0$ (qatnashmagan), $x_2 x_3 \to -6$.</div>
+            <div class="step-row"><div class="step-row-title">3. Nimani topish kerak?</div>$\varphi = X^T A X$ ko‘rinishidagi $3 \times 3$ o‘lchamli simmetrik $A = (a_{ij})$ matritsa.</div>
+            <div class="step-row"><div class="step-row-title">4. Ishlatiladigan formula</div>Eslatma 2.1.1: $a_{ii} = \text{koef}(x_i^2)$, $a_{ij} = a_{ji} = \frac{1}{2}\text{koef}(x_i x_j)$ ($i \neq j$).</div>
+            <div class="step-row"><div class="step-row-title">5–6. Yechish jarayoni va har bir amal izohi</div>
+              <ul style="margin:4px 0 0;padding-left:20px;">
+                <li><strong>Bosh diagonal:</strong> $a_{11} = 1$, $a_{22} = 2$, $a_{33} = -3$ (kvadratlar oldidagi sonlar o‘zgarishsiz olinadi).</li>
+                <li><strong>1 va 2-o‘zgaruvchi juftligi:</strong> $x_1 x_2$ oldida $+4$ bor $\implies a_{12} = a_{21} = \frac{4}{2} = 2$.</li>
+                <li><strong>1 va 3-o‘zgaruvchi juftligi:</strong> $x_1 x_3$ had yo‘q (koeffitsiyenti $0$) $\implies a_{13} = a_{31} = \frac{0}{2} = 0$.</li>
+                <li><strong>2 va 3-o‘zgaruvchi juftligi:</strong> $x_2 x_3$ oldida $-6$ bor $\implies a_{23} = a_{32} = \frac{-6}{2} = -3$.</li>
+              </ul>
+            </div>
+            <div class="step-row"><div class="step-row-title">7. Yakuniy javob</div>$$A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 2 & -3 \\ 0 & -3 & -3 \end{pmatrix}$$</div>
+            <div class="step-row"><div class="step-row-title">8. Natijani tekshirish</div>$X^T A X = \begin{pmatrix} x_1 & x_2 & x_3 \end{pmatrix} \begin{pmatrix} x_1 + 2x_2 \\ 2x_1 + 2x_2 - 3x_3 \\ -3x_2 - 3x_3 \end{pmatrix} = x_1^2 + 2x_1 x_2 + 2x_1 x_2 + 2x_2^2 - 3x_2 x_3 - 3x_2 x_3 - 3x_3^2 = x_1^2 + 2x_2^2 - 3x_3^2 + 4x_1 x_2 - 6x_2 x_3$. To‘liq mos! ✓</div>
+          </div>
+        </div>
+
+        <!-- Misol 2 -->
+        <div class="example-card">
+          <div class="example-header">
+            <h3>Misol 2. Ortogonal almashtirish bilan kanonik ko‘rinishga keltirish <span class="badge-source">📘 Manba: Misol 2.1.2 (20-bet)</span></h3>
+            <span class="diff-badge">Daraja: O‘rtacha</span>
+          </div>
+          <div class="example-body">
+            <div class="step-row"><div class="step-row-title">1. Masalaning sharti</div>$\varphi(x, y) = 2x^2 + 4xy + 5y^2$ kvadratik formani ortogonal almashtirish yordamida kanonik ko‘rinishga keltiring.</div>
+            <div class="step-row"><div class="step-row-title">2. Berilganlar</div>$a_{11} = 2$, $2a_{12} = 4 \implies a_{12} = 2$, $a_{22} = 5$.</div>
+            <div class="step-row"><div class="step-row-title">3. Nimani topish kerak?</div>Xos sonlar $\lambda_1, \lambda_2$, ortogonal $Q$ matritsa, $X=QY$ almashtirish formulalari va kanonik ko‘rinish.</div>
+            <div class="step-row"><div class="step-row-title">4. Ishlatiladigan formula</div>$\det(A-\lambda E)=0$, $(A-\lambda_k E)v^{(k)}=0$, $X=QY \implies \varphi = \lambda_1 y_1^2 + \lambda_2 y_2^2$.</div>
+            <div class="step-row"><div class="step-row-title">5–6. Yechish jarayoni va izohlar</div>
+              <p><strong>1-qadam (Matritsa):</strong> $A = \begin{pmatrix} 2 & 2 \\ 2 & 5 \end{pmatrix}$.</p>
+              <p><strong>2-qadam (Xos sonlar):</strong> $\det(A - \lambda E) = \begin{vmatrix} 2-\lambda & 2 \\ 2 & 5-\lambda \end{vmatrix} = (2-\lambda)(5-\lambda) - 4 = \lambda^2 - 7\lambda + 6 = (\lambda-1)(\lambda-6) = 0$. Demak, $\lambda_1 = 1, \ \lambda_2 = 6$.</p>
+              <p><strong>3-qadam (Xos vektorlar va normallash):</strong></p>
+              <ul style="margin:4px 0;padding-left:20px;">
+                <li>$\lambda_1 = 1$ uchun: $(A - 1E)v = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix} \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies v_1 + 2v_2 = 0$. $v_2 = -1$ olsak, $v^{(1)} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}$. Uzunligi $\|v^{(1)}\| = \sqrt{2^2 + (-1)^2} = \sqrt{5}$. Normallangan vektor: $q^{(1)} = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 \\ -1 \end{pmatrix}$.</li>
+                <li>$\lambda_2 = 6$ uchun: $(A - 6E)v = \begin{pmatrix} -4 & 2 \\ 2 & -1 \end{pmatrix} \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies 2v_1 - v_2 = 0$. $v_1 = 1$ olsak, $v^{(2)} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$. Uzunligi $\sqrt{1^2+2^2} = \sqrt{5}$. Normallangan vektor: $q^{(2)} = \frac{1}{\sqrt{5}}\begin{pmatrix} 1 \\ 2 \end{pmatrix}$.</li>
+              </ul>
+              <p><strong>4-qadam ($Q$ matritsa va almashtirish):</strong> $Q = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 & 1 \\ -1 & 2 \end{pmatrix}$. Bundan $X = QY$, ya'ni $x = \frac{2y_1 + y_2}{\sqrt{5}}, \ y = \frac{-y_1 + 2y_2}{\sqrt{5}}$.</p>
+            </div>
+            <div class="step-row"><div class="step-row-title">7. Yakuniy javob</div>$$\varphi = y_1^2 + 6y_2^2 \qquad \left(x = \frac{2y_1 + y_2}{\sqrt{5}}, \quad y = \frac{-y_1 + 2y_2}{\sqrt{5}}\right)$$</div>
+            <div class="step-row"><div class="step-row-title">8. Natijani tekshirish</div>Bevosita qo‘yib tekshiramiz: $\frac{2(2y_1+y_2)^2 + 4(2y_1+y_2)(-y_1+2y_2) + 5(-y_1+2y_2)^2}{5} = \frac{(8y_1^2+8y_1y_2+2y_2^2) + (-8y_1^2+12y_1y_2+8y_2^2) + (5y_1^2-20y_1y_2+20y_2^2)}{5} = \frac{5y_1^2 + 30y_2^2}{5} = y_1^2 + 6y_2^2$. Va $\lambda_1+\lambda_2 = 7 = \operatorname{tr}A$, $\lambda_1\lambda_2 = 6 = \det A$. ✓</div>
+          </div>
+        </div>
+
+        <!-- Misol 3 -->
+        <div class="example-card">
+          <div class="example-header">
+            <h3>Misol 3. Lagranj usuli (to‘liq kvadrat ajratish) <span class="badge-source">📘 Manba: Misol 2.1.3 (20-bet)</span></h3>
+            <span class="diff-badge">Daraja: O‘rtacha</span>
+          </div>
+          <div class="example-body">
+            <div class="step-row"><div class="step-row-title">1. Masalaning sharti</div>$\varphi = x_1^2 + 4x_1 x_2 + 5x_2^2 - 2x_2 x_3 + 2x_3^2$ formani Lagranj usuli bilan kanonik ko‘rinishga keltiring.</div>
+            <div class="step-row"><div class="step-row-title">2–3. Berilganlar va maqsad</div>3 o‘zgaruvchili kvadratik forma. Chiziqli o‘zgaruvchilar almashtirishi orqali faqat kvadratlar yig‘indisini hosil qilish.</div>
+            <div class="step-row"><div class="step-row-title">4. Ishlatiladigan formula</div>$(a \pm b)^2 = a^2 \pm 2ab + b^2$ to‘liq kvadrat ajratish ayniyati.</div>
+            <div class="step-row"><div class="step-row-title">5–6. Yechish jarayoni</div>
+              <p><strong>1-qadam ($x_1$ ni yig‘ish):</strong> $x_1$ qatnashgan hadlar faqat $x_1^2 + 4x_1 x_2$. Buni to‘liq kvadratga to‘ldirish uchun $+4x_2^2$ qo‘shamiz va ayiramiz (yoki $5x_2^2 = 4x_2^2 + x_2^2$ deb ajratamiz):</p>
+              $$\varphi = (x_1^2 + 4x_1 x_2 + 4x_2^2) + x_2^2 - 2x_2 x_3 + 2x_3^2 = (x_1 + 2x_2)^2 + x_2^2 - 2x_2 x_3 + 2x_3^2.$$
+              <p><strong>2-qadam ($x_2$ ni yig‘ish):</strong> Qolgan qismda $x_2^2 - 2x_2 x_3$ bor. To‘liq kvadrat uchun $+x_3^2$ ni $2x_3^2 = x_3^2 + x_3^2$ dan ajratamiz:</p>
+              $$\varphi = (x_1 + 2x_2)^2 + (x_2^2 - 2x_2 x_3 + x_3^2) + x_3^2 = (x_1 + 2x_2)^2 + (x_2 - x_3)^2 + x_3^2.$$
+              <p><strong>3-qadam (Yangi o‘zgaruvchilar):</strong> $y_1 = x_1 + 2x_2$, $y_2 = x_2 - x_3$, $y_3 = x_3$.</p>
+            </div>
+            <div class="step-row"><div class="step-row-title">7. Yakuniy javob</div>$$\varphi = y_1^2 + y_2^2 + y_3^2$$</div>
+            <div class="step-row"><div class="step-row-title">8. Natijani tekshirish</div>$y_1^2 + y_2^2 + y_3^2 = (x_1^2 + 4x_1 x_2 + 4x_2^2) + (x_2^2 - 2x_2 x_3 + x_3^2) + x_3^2 = x_1^2 + 4x_1 x_2 + 5x_2^2 - 2x_2 x_3 + 2x_3^2$. Almashtirish determinanti $\begin{vmatrix} 1 & 2 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{vmatrix} = 1 \neq 0$ (chiziqli erkli). ✓</div>
+          </div>
+        </div>
+
+        <!-- Misol 4 -->
+        <div class="example-card">
+          <div class="example-header">
+            <h3>Misol 4. Silvestr mezoni bilan ishora aniqlanganlikni tekshirish <span class="badge-source">📘 Manba: Misol 2.1.4 (21-bet) va 2.1.4.3 #1 (23-bet)</span></h3>
+            <span class="diff-badge">Daraja: O‘rtacha–Murakkab</span>
+          </div>
+          <div class="example-body">
+            <div class="step-row"><div class="step-row-title">1. Masalaning sharti</div>Ikki kvadratik formaning musbat aniqlanganligini Silvestr mezoni bilan tekshiring:<br><strong>a)</strong> $\varphi_1 = x_1^2 + 2x_2^2 + 3x_3^2 + 2x_1 x_2$ &nbsp;&nbsp; <strong>b)</strong> $\varphi_2 = x_1^2 - 2x_1 x_2 - 2x_1 x_3 + 5x_2^2 - 4x_2 x_3 + x_3^2$.</div>
+            <div class="step-row"><div class="step-row-title">2–4. Berilganlar va formula</div>Simmetrik matritsalar tuzilib, $\Delta_1, \Delta_2, \Delta_3$ bosh burchak minorlari hisoblanadi. Hammasi $> 0$ bo‘lsa — musbat aniqlangan.</div>
+            <div class="step-row"><div class="step-row-title">5–6. Yechish jarayoni</div>
+              <p><strong>a) holat:</strong> $A_1 = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}$.</p>
+              <p>$\Delta_1 = 1 > 0$; &nbsp; $\Delta_2 = \begin{vmatrix} 1 & 1 \\ 1 & 2 \end{vmatrix} = 2 - 1 = 1 > 0$; &nbsp; $\Delta_3 = \det A_1 = 3 \cdot \Delta_2 = 3 > 0$. Uchala minor musbat $\implies \varphi_1$ <strong>musbat aniqlangan</strong>.</p>
+              <hr style="border:none;border-top:1px dashed var(--border-soft);margin:12px 0;">
+              <p><strong>b) holat:</strong> $A_2 = \begin{pmatrix} 1 & -1 & -1 \\ -1 & 5 & -2 \\ -1 & -2 & 1 \end{pmatrix}$.</p>
+              <p>$\Delta_1 = 1 > 0$.</p>
+              <p>$\Delta_2 = \begin{vmatrix} 1 & -1 \\ -1 & 5 \end{vmatrix} = 1\cdot 5 - (-1)(-1) = 4 > 0$.</p>
+              <p>$\Delta_3 = \det A_2 = 1(5\cdot 1 - (-2)(-2)) - (-1)((-1)\cdot 1 - (-2)(-1)) + (-1)((-1)(-2) - 5(-1)) = 1(1) + 1(-3) - 1(7) = 1 - 3 - 7 = -9 < 0$.</p>
+              <p>Diqqat: $\Delta_1>0, \Delta_2>0$, lekin $\Delta_3 = -9 < 0$! Demak, musbat aniqlangan emas (manfiy ham emas, chunki $\Delta_1>0$). Forma <strong>ishorasi aniqlanmagan</strong>.</p>
+            </div>
+            <div class="step-row"><div class="step-row-title">7. Yakuniy javob</div><strong>a)</strong> $\varphi_1$ — musbat aniqlangan; &nbsp; <strong>b)</strong> $\varphi_2$ — musbat aniqlangan emas (ishorasi aniqlanmagan).</div>
+            <div class="step-row"><div class="step-row-title">8. Natijani tekshirish</div><strong>b)</strong> uchun sinov nuqtalari: $X=(1,0,0)^T \implies \varphi_2 = 1 > 0$. Endi $x_1 = 3, x_2 = 1, x_3 = 2$ qo‘yaylik: $\varphi_2(3,1,2) = 9 - 6 - 12 + 5 - 8 + 4 = -8 < 0$! Demak haqiqatan ham ham musbat, ham manfiy qiymatlar qabul qiladi. ✓</div>
+          </div>
+        </div>
+
+        <!-- Misol 5 -->
+        <div class="example-card">
+          <div class="example-header">
+            <h3>Misol 5. Uch o‘zgaruvchili formani ortogonal almashtirish bilan kanonik ko‘rinishga keltirish <span class="badge-extra">💡 Qo‘shimcha misol (Manba Misol 1.2.2 matritsasi asosida)</span></h3>
+            <span class="diff-badge">Daraja: Murakkab</span>
+          </div>
+          <div class="example-body">
+            <div class="step-row"><div class="step-row-title">1. Masalaning sharti</div>$\varphi(x_1, x_2, x_3) = 2x_1^2 + 3x_2^2 - 3x_3^2 + 8x_2 x_3$ kvadratik formani ortogonal almashtirish bilan kanonik ko‘rinishga keltiring va turini aniqlang.</div>
+            <div class="step-row"><div class="step-row-title">2–4. Matritsa va formulalar</div>$A = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 3 & 4 \\ 0 & 4 & -3 \end{pmatrix}$ (Manba 9-betdagi Misol 1.2.2 matritsasi). $\det(A-\lambda E)=0$, $X=QY$.</div>
+            <div class="step-row"><div class="step-row-title">5–6. Yechish jarayoni</div>
+              <p><strong>1-qadam (Xos sonlar):</strong> $\det(A-\lambda E) = (2-\lambda)\big[(3-\lambda)(-3-\lambda) - 16\big] = (2-\lambda)(\lambda^2 - 25) = 0 \implies \lambda_1 = 2, \ \lambda_2 = 5, \ \lambda_3 = -5$.</p>
+              <p><strong>2-qadam (Xos vektorlar va normallash):</strong></p>
+              <ul style="margin:4px 0;padding-left:20px;">
+                <li>$\lambda_1 = 2$: $x_2=x_3=0 \implies v^{(1)}=(1,0,0)^T$, uzunligi $1$, ya'ni $q^{(1)}=(1,0,0)^T$.</li>
+                <li>$\lambda_2 = 5$: $-2x_2 + 4x_3 = 0 \implies v^{(2)}=(0,2,1)^T$, uzunligi $\sqrt{5} \implies q^{(2)}=\frac{1}{\sqrt{5}}(0,2,1)^T$.</li>
+                <li>$\lambda_3 = -5$: $8x_2 + 4x_3 = 0 \implies v^{(3)}=(0,1,-2)^T$, uzunligi $\sqrt{5} \implies q^{(3)}=\frac{1}{\sqrt{5}}(0,1,-2)^T$.</li>
+              </ul>
+              <p><strong>3-qadam (Ortogonal matritsa $Q$):</strong></p>
+              $$Q = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \frac{2}{\sqrt{5}} & \frac{1}{\sqrt{5}} \\ 0 & \frac{1}{\sqrt{5}} & -\frac{2}{\sqrt{5}} \end{pmatrix}, \qquad \begin{cases} x_1 = y_1, \\ x_2 = \frac{2y_2 + y_3}{\sqrt{5}}, \\ x_3 = \frac{y_2 - 2y_3}{\sqrt{5}}. \end{cases}$$
+            </div>
+            <div class="step-row"><div class="step-row-title">7. Yakuniy javob</div>$$\varphi = 2y_1^2 + 5y_2^2 - 5y_3^2 \qquad \text{(ishorasi aniqlanmagan)}$$</div>
+            <div class="step-row"><div class="step-row-title">8. Natijani tekshirish</div>$q^{(2)} \cdot q^{(3)} = \frac{2\cdot 1 + 1\cdot (-2)}{5} = 0$ (ortogonal!). $Q^T A Q = \operatorname{diag}(2, 5, -5)$ va $\operatorname{tr} A = 2+3-3 = 2 = 2+5-5$. ✓</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. 3D VIZUALIZATSIYA -->
+      <section class="section-card" id="sec-8">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">8-bo‘lim</span>
+            <h2>3D vizualizatsiya: Kvadratik formaning geometrik ma'nosi</h2>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge-extra">💡 Qo‘shimcha vizualizatsiya (Plotly WebGL 3D)</span>
+        </div>
+        <p>Ikki o‘zgaruvchili kvadratik forma $z = \varphi(x, y)$ fazoda <strong>uch o‘lchamli sirt</strong> hosil qiladi. Quyidagi tugmalar orqali uchta asosiy geometrik turni sichqoncha bilan aylantirib va kattalashtirib solishtiring:</p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <button type="button" class="btn btn-primary btn-sm viz-preset-btn" data-viz="pos">1. Musbat aniqlangan (Misol 2.1.2)</button>
+          <button type="button" class="btn btn-soft btn-sm viz-preset-btn" data-viz="neg">2. Manfiy aniqlangan (2.1.4.2 #15)</button>
+          <button type="button" class="btn btn-soft btn-sm viz-preset-btn" data-viz="indef">3. Ishorasi aniqlanmagan (Egar / 6xy)</button>
+          <button type="button" class="btn btn-light btn-sm" id="vizToggleAxes">Bosh o‘qlarni ko‘rsatish: Yoqilgan</button>
+        </div>
+
+        <div class="plot-wrap">
+          <div id="viz3dPlot" class="plotly-box"></div>
+        </div>
+        <div class="note-box" id="vizCaption" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- 9. INTERAKTIV 3D LABORATORIYA -->
+      <section class="section-card" id="sec-9">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">9-bo‘lim</span>
+            <h2>Interaktiv 3D laboratoriya</h2>
+          </div>
+        </div>
+        <div class="badge-row">
+          <span class="badge-extra">💡 Real vaqtda xos sonlar, Silvestr minorlari va 3D sath sirti laboratoriyasi</span>
+        </div>
+        <p>Matritsa elementlarini o‘zgartiring va <strong>3 o‘zgaruvchili $\varphi(x_1, x_2, x_3) = c$ sath sirtining</strong> fazodagi shaklini darhol kuzating. Barcha formulalar va xos sonlar real vaqtda qayta hisoblanadi.</p>
+
+        <div class="lab-layout">
+          <div class="lab-controls">
+            <div>
+              <label style="font-weight:700;font-size:0.88rem;display:block;margin-bottom:6px;">Vizualizatsiya rejimi:</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button type="button" class="tool-btn active" id="labMode3D">3D Sath: $\varphi(x_1,x_2,x_3)=c$</button>
+                <button type="button" class="tool-btn" id="labMode2D">2D Sirt: $z=\varphi(x_1,x_2)$</button>
+              </div>
+            </div>
+
+            <div>
+              <label style="font-weight:700;font-size:0.88rem;display:block;margin-bottom:6px;">Tayyor namunalar (Manba):</label>
+              <div class="preset-grid">
+                <button type="button" class="tool-btn lab-preset" data-preset="m214">Misol 2.1.4 (Ellipsoid)</button>
+                <button type="button" class="tool-btn lab-preset" data-preset="m211">Misol 2.1.1 (Giperboloid)</button>
+                <button type="button" class="tool-btn lab-preset" data-preset="m213">Misol 2.1.3 (Lagranj)</button>
+                <button type="button" class="tool-btn lab-preset" data-preset="negdef">Manfiy aniqlangan</button>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head"><span>Diagonal $a_{11}$ ($x_1^2$)</span><span class="slider-val" id="val-a11">1</span></div>
+              <input type="range" id="sl-a11" min="-5" max="5" step="0.5" value="1" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head"><span>Diagonal $a_{22}$ ($x_2^2$)</span><span class="slider-val" id="val-a22">2</span></div>
+              <input type="range" id="sl-a22" min="-5" max="5" step="0.5" value="2" />
+            </div>
+            <div class="slider-group" id="grp-a33">
+              <div class="slider-head"><span>Diagonal $a_{33}$ ($x_3^2$)</span><span class="slider-val" id="val-a33">3</span></div>
+              <input type="range" id="sl-a33" min="-5" max="5" step="0.5" value="3" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head"><span>Simmetrik $a_{12}$ ($2a_{12}x_1 x_2$)</span><span class="slider-val" id="val-a12">1</span></div>
+              <input type="range" id="sl-a12" min="-4" max="4" step="0.5" value="1" />
+            </div>
+            <div class="slider-group" id="grp-a13">
+              <div class="slider-head"><span>Simmetrik $a_{13}$ ($2a_{13}x_1 x_3$)</span><span class="slider-val" id="val-a13">0</span></div>
+              <input type="range" id="sl-a13" min="-4" max="4" step="0.5" value="0" />
+            </div>
+            <div class="slider-group" id="grp-a23">
+              <div class="slider-head"><span>Simmetrik $a_{23}$ ($2a_{23}x_2 x_3$)</span><span class="slider-val" id="val-a23">0</span></div>
+              <input type="range" id="sl-a23" min="-4" max="4" step="0.5" value="0" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head"><span>Sath qiymati $c$</span><span class="slider-val" id="val-c">4</span></div>
+              <input type="range" id="sl-c" min="-8" max="12" step="0.5" value="4" />
+            </div>
+
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="labResetBtn">Grafikni qayta tiklash</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="plot-wrap">
+              <div id="lab3dPlot" class="plotly-box"></div>
+              <div id="labEmptyAlert" class="empty-surface-alert"></div>
+            </div>
+
+            <div class="lab-readout">
+              <div class="subcard">
+                <h4>Kvadratik forma va Matritsa $A$</h4>
+                <div id="labFormulaDisplay" style="overflow-x:auto;"></div>
+              </div>
+              <div class="subcard">
+                <h4>Xos sonlar, Kanonik ko‘rinish va Silvestr mezoni</h4>
+                <div id="labAnalysisDisplay" style="overflow-x:auto;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. AQLLI MATEMATIK DOSKA -->
+      <section class="section-card" id="sec-10">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">10-bo‘lim</span>
+            <h2>Aqlli matematik doska</h2>
+          </div>
+        </div>
+        <p>O‘qituvchi yoki talaba boshqa ilovaga o‘tmasdan darsning o‘zida qo‘l bilan yozishi, chizishi, chiroyli matematik formulalar joylashtirishi va doskani PNG rasm sifatida saqlab olishi mumkin.</p>
+
+        <div class="board-toolbar">
+          <div class="tool-group">
+            <button type="button" class="tool-btn active" data-tool="pen">✎ Qalam</button>
+            <button type="button" class="tool-btn" data-tool="line">╱ Chiziq</button>
+            <button type="button" class="tool-btn" data-tool="eraser">⌫ O‘chirg‘ich</button>
+            <button type="button" class="tool-btn" id="boardGridBtn">▦ To‘r: Yo‘q</button>
+          </div>
+
+          <div class="tool-group" aria-label="Rang tanlash">
+            <button type="button" class="color-swatch active" data-color="#203D30" style="background:#203D30;" title="To‘q yashil"></button>
+            <button type="button" class="color-swatch" data-color="#315B46" style="background:#315B46;" title="Asosiy yashil"></button>
+            <button type="button" class="color-swatch" data-color="#1D4ED8" style="background:#1D4ED8;" title="Ko‘k"></button>
+            <button type="button" class="color-swatch" data-color="#B91C1C" style="background:#B91C1C;" title="Qizil"></button>
+            <button type="button" class="color-swatch" data-color="#111827" style="background:#111827;" title="Qora"></button>
+          </div>
+
+          <div class="tool-group">
+            <label for="boardWidth" style="font-size:0.82rem;font-weight:600;">Qalinlik: <span id="boardWidthLabel">3</span>px</label>
+            <input type="range" id="boardWidth" min="1" max="18" value="3" style="width:90px;" />
+          </div>
+
+          <div class="tool-group">
+            <button type="button" class="tool-btn" id="boardUndoBtn">↶ Ortga</button>
+            <button type="button" class="tool-btn" id="boardRedoBtn">↷ Oldinga</button>
+            <button type="button" class="tool-btn" id="boardClearBtn">🗑 Tozalash</button>
+            <button type="button" class="btn btn-primary btn-sm" id="boardSaveBtn">⬇ PNG sifatida saqlash</button>
+          </div>
+        </div>
+
+        <div class="board-stage" id="boardStage">
+          <canvas id="boardCanvas"></canvas>
+          <div id="boardFormulaLayer"></div>
+        </div>
+
+        <div class="formula-composer">
+          <div>
+            <label for="boardLatexInput" style="font-weight:700;font-size:0.9rem;display:block;margin-bottom:6px;">Matematik formula kiritish (LaTeX yoki tayyor shablonlar):</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <button type="button" class="tool-btn formula-tpl" data-tex="\varphi(X) = X^T A X">X^T A X</button>
+              <button type="button" class="tool-btn formula-tpl" data-tex="A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 2 & -3 \\ 0 & -3 & -3 \end{pmatrix}">Matritsa 3×3</button>
+              <button type="button" class="tool-btn formula-tpl" data-tex="\det(A - \lambda E) = \begin{vmatrix} 2-\lambda & 2 \\ 2 & 5-\lambda \end{vmatrix} = 0">Xarakteristik</button>
+              <button type="button" class="tool-btn formula-tpl" data-tex="\varphi = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \lambda_3 y_3^2">Kanonik</button>
+              <button type="button" class="tool-btn formula-tpl" data-tex="\Delta_1 > 0,\ \Delta_2 > 0,\ \Delta_3 > 0">Silvestr</button>
+              <button type="button" class="tool-btn formula-tpl" data-tex="x = \frac{2y_1 + y_2}{\sqrt{5}}">Kasr/Ildiz</button>
+            </div>
+            <textarea id="boardLatexInput" class="latex-input" spellcheck="false">A = \begin{pmatrix} 2 & 2 \\ 2 & 5 \end{pmatrix}, \quad \lambda_1 = 1,\ \lambda_2 = 6</textarea>
+            <div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="boardPlaceFormulaBtn">+ Formulani doskaga joylash</button>
+              <span style="font-size:0.78rem;color:var(--text-muted);">Joylashgandan so‘ng formulani sichqoncha bilan sudrab istalgan joyga ko‘chirishingiz mumkin. Eslatma: qo‘l yozuvini avtomatik formulaga o‘girish (OCR) funksiyasi mavjud emas.</span>
+            </div>
+          </div>
+
+          <div>
+            <span style="font-weight:700;font-size:0.9rem;display:block;margin-bottom:6px;">Jonli ko‘rinish (Oldindan ko‘rish):</span>
+            <div class="formula-preview-box" id="boardFormulaPreview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. MUSTAQIL BAJARISH UCHUN MASHQLAR -->
+      <section class="section-card" id="sec-11">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">11-bo‘lim</span>
+            <h2>Mustaqil bajarish uchun mashqlar</h2>
+          </div>
+        </div>
+        <p>Har bir mashq <span class="badge-source">📘 Manba (2.1.4-bo‘lim, 22–24-betlar)</span> asosida tuzilgan. Javobingizni tekshiring — darhol izoh va ball olasiz.</p>
+
+        <div class="tabs" id="exTabs">
+          <button type="button" class="tab-btn active" data-tab="tab-matrix">1. Matritsa tuzish</button>
+          <button type="button" class="tab-btn" data-tab="tab-error">2. Xatoni topish</button>
+          <button type="button" class="tab-btn" data-tab="tab-guided">3. Bosqichma-bosqich yechish</button>
+          <button type="button" class="tab-btn" data-tab="tab-bank">4. Manba mashqlar banki</button>
+        </div>
+
+        <!-- Tab 1: Matrix Input Builder -->
+        <div class="tab-panel active" id="tab-matrix">
+          <div id="matrixExercisesContainer"></div>
+        </div>
+
+        <!-- Tab 2: Spot the Mistake -->
+        <div class="tab-panel" id="tab-error">
+          <div id="errorExercisesContainer"></div>
+        </div>
+
+        <!-- Tab 3: Guided Step-by-Step -->
+        <div class="tab-panel" id="tab-guided">
+          <div id="guidedExercisesContainer"></div>
+        </div>
+
+        <!-- Tab 4: Source Problem Bank -->
+        <div class="tab-panel" id="tab-bank">
+          <div id="bankExercisesContainer"></div>
+        </div>
+      </section>
+
+      <!-- 12. INTERAKTIV MINI-O'YIN -->
+      <section class="section-card" id="sec-12">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">12-bo‘lim</span>
+            <h2>Interaktiv mini-o‘yin: "Kanonik Juftlik"</h2>
+          </div>
+        </div>
+        <p>Chap ustundagi kvadratik formani tanlang, so‘ng o‘ng ustundan unga mos keladigan matritsa, kanonik ko‘rinish yoki ishora turini topib bosing!</p>
+
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+          <button type="button" class="btn btn-primary btn-sm game-round-btn" data-round="0">1-raund: Forma ↔ Matritsa</button>
+          <button type="button" class="btn btn-soft btn-sm game-round-btn" data-round="1">2-raund: Forma ↔ Kanonik ko‘rinish</button>
+          <button type="button" class="btn btn-soft btn-sm game-round-btn" data-round="2">3-raund: Forma ↔ Aniqlanganlik turi</button>
+          <span class="xp-pill" id="gameStats">Topildi: 0 / 5 &nbsp;|&nbsp; Seriya: 0</span>
+        </div>
+
+        <div class="game-board" id="gameBoard">
+          <div class="match-col" id="gameLeft"></div>
+          <div class="match-col" id="gameRight"></div>
+        </div>
+        <div class="feedback" id="gameFeedback"></div>
+      </section>
+
+      <!-- 13. YAKUNIY TEST -->
+      <section class="section-card" id="sec-13">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">13-bo‘lim</span>
+            <h2>Yakuniy test (12 ta savol)</h2>
+          </div>
+        </div>
+        <p>Mavzuni qay darajada egallaganingizni tekshiring. Har bir savol uchun javobingizni belgilang va oxirida "Testni yakunlash" tugmasini bosing.</p>
+        <div id="quizContainer"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+          <button type="button" class="btn btn-primary" id="quizSubmitBtn">Testni yakunlash va tekshirish</button>
+          <button type="button" class="btn btn-light" id="quizResetBtn">Testni qaytadan boshlash</button>
+        </div>
+        <div class="feedback" id="quizResultBox" style="margin-top:16px;"></div>
+      </section>
+
+      <!-- 14. XULOSA -->
+      <section class="section-card" id="sec-14">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">14-bo‘lim</span>
+            <h2>Xulosa va keyingi qadam</h2>
+          </div>
+        </div>
+        <p>Tabriklaymiz! Siz universitet chiziqli algebrasi va axborot xavfsizligi matematik asoslarining eng muhim mavzularidan biri — <strong>Kvadratik forma va uni kanonik ko‘rinishga keltirish</strong>ni to‘liq o‘zlashtirdingiz.</p>
+
+        <table class="symbol-table" style="margin:16px 0;">
+          <thead>
+            <tr>
+              <th>Usul / Mezon</th>
+              <th>Nima beradi?</th>
+              <th>Qachon eng qulay?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ortogonal almashtirish ($X=QY$)</strong></td>
+              <td>Kanonik ko‘rinish $\sum \lambda_i y_i^2$ va o‘qlar burilishi $Q$</td>
+              <td>Geometrik shakl, bosh o‘qlar, PCA va aniq o‘lchamlar kerak bo‘lganda.</td>
+            </tr>
+            <tr>
+              <td><strong>Lagranj usuli</strong></td>
+              <td>Tez kanonik ko‘rinish va chiziqli almashtirish</td>
+              <td>Xos sonlarni topish qiyin bo‘lgan katta ifodalarda.</td>
+            </tr>
+            <tr>
+              <td><strong>Silvestr mezoni ($\Delta_1, \dots, \Delta_n$)</strong></td>
+              <td>Musbat / manfiy aniqlanganlik haqida tezkor javob</td>
+              <td>Minimum/maksimum borligini va xavfsizlik/optimallash shartini tekshirishda.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="def-box">
+          <strong>Keyingi mavzuga ko‘prik <span class="badge-source">📘 Manba: 2.2-bo‘lim (24-bet)</span>:</strong>
+          Endi siz o‘rgangan kanoniklashtirish usuli keyingi mashg‘ulot — <em>Ikkinchi tartibli chiziqlarni (ellips, giperbola, parabola) kanonik shaklga keltirish</em>da bevosita qo‘llaniladi: unda $a_{11}x^2 + 2a_{12}xy + a_{22}y^2$ kvadratik qismi aynan shu usulda $\lambda_1 x'^2 + \lambda_2 y'^2$ ga keltiriladi!
+        </div>
+
+        <div class="subcard" id="masterySummary" style="margin-top:16px;">
+          <h4>Sizning shaxsiy natijangiz</h4>
+          <p id="masteryText">Bo‘limlarni ko‘rib chiqing, mashqlar, mini-o‘yin va yakuniy testni bajaring — natijangiz bu yerda aks etadi.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         0. STATE, PROGRESS, XP & MATHJAX HELPERS
+      ========================================================= */
+      const state = {
+        xp: 0,
+        visitedSections: new Set(['sec-1']),
+        solvedItems: new Set(),
+        vizMode: 'pos',
+        vizShowAxes: true,
+        labMode: '3d', // '3d' or '2d'
+        gameRound: 0,
+        gameMatched: 0,
+        gameStreak: 0,
+        gameSelectedLeft: null,
+        gameSelectedRight: null
+      };
+
+      function addXP(itemKey, points) {
+        if (!state.solvedItems.has(itemKey)) {
+          state.solvedItems.add(itemKey);
+          state.xp += points;
+          document.getElementById('xpBadge').textContent = 'Ball: ' + state.xp;
+          updateMasterySummary();
+        }
+      }
+
+      function markSectionVisited(id) {
+        state.visitedSections.add(id);
+        const total = 14;
+        const pct = Math.round((state.visitedSections.size / total) * 100);
+        document.getElementById('progressPct').textContent = pct + '%';
+        document.getElementById('progressBar').style.width = pct + '%';
+        const chk = document.querySelector(`.nav-check[data-done="${id}"]`);
+        if (chk) chk.textContent = '✓';
+        updateMasterySummary();
+      }
+
+      function updateMasterySummary() {
+        const el = document.getElementById('masteryText');
+        if (!el) return;
+        el.innerHTML = `Ko‘rilgan bo‘limlar: <strong>${state.visitedSections.size} / 14</strong> &nbsp;|&nbsp; To‘plangan ball: <strong>${state.xp}</strong> &nbsp;|&nbsp; Bajarilgan interaktiv topshiriqlar: <strong>${state.solvedItems.size}</strong>.`;
+      }
+
+      function typesetTarget(el) {
+        if (!el) return;
+        if (window.MathJax && MathJax.typesetPromise) {
+          MathJax.typesetClear && MathJax.typesetClear([el]);
+          MathJax.typesetPromise([el]).catch(() => {});
+        }
+      }
+
+      // Sidebar & Mobile Toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebar = document.getElementById('sidebar');
+      menuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          sidebar.classList.remove('open');
+        });
+      });
+
+      // Intersection Observer for active section & progress
+      const sections = document.querySelectorAll('main > section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              markSectionVisited(id);
+              navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+        sections.forEach(sec => observer.observe(sec));
+      }
+
+      /* =========================================================
+         1. LINEAR ALGEBRA ENGINE FOR 3D LAB (JACOBI EIGEN + DET)
+      ========================================================= */
+      function det2(A) {
+        return A[0][0] * A[1][1] - A[0][1] * A[1][0];
+      }
+
+      function det3(A) {
+        return (
+          A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) -
+          A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0]) +
+          A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0])
+        );
+      }
+
+      function jacobiEigen3(M) {
+        let A = M.map(r => r.slice());
+        let V = [[1,0,0],[0,1,0],[0,0,1]];
+        for (let iter = 0; iter < 50; iter++) {
+          let p = 0, q = 1, maxOff = Math.abs(A[0][1]);
+          const pairs = [[0,1],[0,2],[1,2]];
+          for (const [i, j] of pairs) {
+            if (Math.abs(A[i][j]) > maxOff) {
+              maxOff = Math.abs(A[i][j]);
+              p = i; q = j;
+            }
+          }
+          if (maxOff < 1e-10) break;
+          const app = A[p][p], aqq = A[q][q], apq = A[p][q];
+          const phi = 0.5 * Math.atan2(2 * apq, aqq - app);
+          const c = Math.cos(phi), s = Math.sin(phi);
+
+          for (let i = 0; i < 3; i++) {
+            if (i !== p && i !== q) {
+              const aip = A[i][p], aiq = A[i][q];
+              A[i][p] = A[p][i] = c * aip - s * aiq;
+              A[i][q] = A[q][i] = s * aip + c * aiq;
+            }
+          }
+          A[p][p] = c * c * app - 2 * s * c * apq + s * s * aqq;
+          A[q][q] = s * s * app + 2 * s * c * apq + c * c * aqq;
+          A[p][q] = A[q][p] = 0;
+
+          for (let i = 0; i < 3; i++) {
+            const vip = V[i][p], viq = V[i][q];
+            V[i][p] = c * vip - s * viq;
+            V[i][q] = s * vip + c * viq;
+          }
+        }
+        const pairs = [0,1,2].map(idx => ({
+          val: A[idx][idx],
+          vec: [V[0][idx], V[1][idx], V[2][idx]]
+        })).sort((a, b) => b.val - a.val);
+        return pairs;
+      }
+
+      function fmtNum(v) {
+        const r = Math.round(v * 100) / 100;
+        return Math.abs(r) < 1e-9 ? '0' : String(r);
+      }
+
+      function formatQuadFormTex(a11, a22, a33, a12, a13, a23, is2D = false) {
+        const terms = [];
+        function addTerm(coef, sym) {
+          if (Math.abs(coef) < 1e-9) return;
+          const absC = Math.abs(coef);
+          const sign = coef < 0 ? '-' : '+';
+          const cStr = Math.abs(absC - 1) < 1e-9 ? '' : fmtNum(absC);
+          if (terms.length === 0) {
+            terms.push((coef < 0 ? '-' : '') + cStr + sym);
+          } else {
+            terms.push(` ${sign} ${cStr}${sym}`);
+          }
+        }
+        addTerm(a11, 'x_1^2');
+        addTerm(a22, 'x_2^2');
+        if (!is2D) addTerm(a33, 'x_3^2');
+        addTerm(2 * a12, 'x_1 x_2');
+        if (!is2D) {
+          addTerm(2 * a13, 'x_1 x_3');
+          addTerm(2 * a23, 'x_2 x_3');
+        }
+        return terms.length ? terms.join('') : '0';
+      }
+
+      /* =========================================================
+         2. SECTION 8: 3D VISUALIZATION (PLOTLY)
+      ========================================================= */
+      const vizConfigs = {
+        pos: {
+          title: 'Musbat aniqlangan: φ(x,y) = 2x² + 4xy + 5y² (Misol 2.1.2)',
+          fn: (x, y) => 2 * x * x + 4 * x * y + 5 * y * y,
+          axes: [
+            { vec: [2 / Math.sqrt(5), -1 / Math.sqrt(5)], label: 'q1 (λ1=1)' },
+            { vec: [1 / Math.sqrt(5), 2 / Math.sqrt(5)], label: 'q2 (λ2=6)' }
+          ],
+          colorscale: [[0, '#E5EFE5'], [0.5, '#4A8263'], [1, '#203D30']],
+          caption: '<strong>Elliptik paraboloid (yuqoriga qaragan piyola):</strong> $\\lambda_1 = 1 > 0, \\ \\lambda_2 = 6 > 0$. Faqat $(0,0)$ nuqtada $\\varphi = 0$, qolgan barcha nuqtalarda $\\varphi(x,y) > 0$. Gorizontal kesimlari (sath chiziqlari) ellipslardan iborat.'
+        },
+        neg: {
+          title: 'Manfiy aniqlangan: φ(x,y) = -4x² - 2xy - 4y² (2.1.4.2 #15)',
+          fn: (x, y) => -4 * x * x - 2 * x * y - 4 * y * y,
+          axes: [
+            { vec: [1 / Math.SQRT2, 1 / Math.SQRT2], label: 'q1 (λ1=-5)' },
+            { vec: [1 / Math.SQRT2, -1 / Math.SQRT2], label: 'q2 (λ2=-3)' }
+          ],
+          colorscale: [[0, '#203D30'], [0.5, '#5E7C6B'], [1, '#E5EFE5']],
+          caption: '<strong>Ag‘darilgan paraboloid:</strong> $\\lambda_1 = -5 < 0, \\ \\lambda_2 = -3 < 0$. Silvestr mezoni: $\\Delta_1 = -4 < 0, \\ \\Delta_2 = 15 > 0$. Noldan farqli barcha nuqtalarda $\\varphi(x,y) < 0$.'
+        },
+        indef: {
+          title: 'Ishorasi aniqlanmagan: φ(x,y) = 6xy (2.1.4.2 #14)',
+          fn: (x, y) => 6 * x * y,
+          axes: [
+            { vec: [1 / Math.SQRT2, 1 / Math.SQRT2], label: 'q1 (λ1=3)' },
+            { vec: [1 / Math.SQRT2, -1 / Math.SQRT2], label: 'q2 (λ2=-3)' }
+          ],
+          colorscale: [[0, '#9E3A2C'], [0.5, '#F5F0E5'], [1, '#315B46']],
+          caption: '<strong>Egar (giperbolik paraboloid) sirti:</strong> $\\lambda_1 = 3 > 0, \\ \\lambda_2 = -3 < 0$. $q_1$ yo‘nalishi bo‘ylab yuqoriga ko‘tariladi ($>0$), $q_2$ yo‘nalishi bo‘ylab pastga tushadi ($<0$).'
+        }
+      };
+
+      function renderViz3D() {
+        if (!window.Plotly) return;
+        const cfg = vizConfigs[state.vizMode];
+        const N = 37, lim = 2.2;
+        const xs = [], ys = [], zs = [];
+        for (let i = 0; i < N; i++) {
+          xs.push(-lim + (2 * lim * i) / (N - 1));
+          ys.push(-lim + (2 * lim * i) / (N - 1));
+        }
+        for (let j = 0; j < N; j++) {
+          const row = [];
+          for (let i = 0; i < N; i++) {
+            row.push(cfg.fn(xs[i], ys[j]));
+          }
+          zs.push(row);
+        }
+
+        const traces = [{
+          type: 'surface',
+          x: xs, y: ys, z: zs,
+          colorscale: cfg.colorscale,
+          opacity: 0.92,
+          showscale: false,
+          contours: {
+            z: { show: true, usecolormap: false, color: '#203D30', highlightcolor: '#203D30', project: { z: true } }
+          }
+        }];
+
+        if (state.vizShowAxes) {
+          cfg.axes.forEach((ax, idx) => {
+            const p = ax.vec;
+            traces.push({
+              type: 'scatter3d',
+              mode: 'lines+text',
+              x: [-2 * p[0], 2 * p[0]],
+              y: [-2 * p[1], 2 * p[1]],
+              z: [0, 0],
+              line: { width: 6, color: idx === 0 ? '#203D30' : '#943427' },
+              text: ['', ax.label],
+              textposition: 'top center',
+              name: ax.label
+            });
+          });
+        }
+
+        Plotly.react('viz3dPlot', traces, {
+          title: { text: cfg.title, font: { size: 14, color: '#203D30' } },
+          margin: { l: 0, r: 0, b: 0, t: 38 },
+          paper_bgcolor: '#FFFFFF',
+          scene: {
+            xaxis: { title: 'x', gridcolor: '#DCE4DB' },
+            yaxis: { title: 'y', gridcolor: '#DCE4DB' },
+            zaxis: { title: 'φ(x,y)', gridcolor: '#DCE4DB' },
+            camera: { eye: { x: 1.55, y: 1.45, z: 1.15 } }
+          },
+          showlegend: false
+        }, { responsive: true, displayModeBar: true });
+
+        const capEl = document.getElementById('vizCaption');
+        capEl.innerHTML = cfg.caption;
+        typesetTarget(capEl);
+      }
+
+      document.querySelectorAll('.viz-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.vizMode = btn.dataset.viz;
+          document.querySelectorAll('.viz-preset-btn').forEach(b => {
+            b.className = b === btn ? 'btn btn-primary btn-sm viz-preset-btn' : 'btn btn-soft btn-sm viz-preset-btn';
+          });
+          renderViz3D();
+        });
+      });
+
+      document.getElementById('vizToggleAxes').addEventListener('click', (e) => {
+        state.vizShowAxes = !state.vizShowAxes;
+        e.target.textContent = 'Bosh o‘qlarni ko‘rsatish: ' + (state.vizShowAxes ? 'Yoqilgan' : 'O‘chirilgan');
+        renderViz3D();
+      });
+
+      /* =========================================================
+         3. SECTION 9: INTERACTIVE 3D LABORATORY
+      ========================================================= */
+      const labIds = ['a11', 'a22', 'a33', 'a12', 'a13', 'a23', 'c'];
+
+      function getLabParams() {
+        const p = {};
+        labIds.forEach(k => {
+          p[k] = parseFloat(document.getElementById('sl-' + k).value);
+          document.getElementById('val-' + k).textContent = p[k];
+        });
+        return p;
+      }
+
+      function setLabParams(vals) {
+        labIds.forEach(k => {
+          if (vals[k] !== undefined) {
+            document.getElementById('sl-' + k).value = vals[k];
+          }
+        });
+        updateLab();
+      }
+
+      function updateLab() {
+        const { a11, a22, a33, a12, a13, a23, c } = getLabParams();
+        const is2D = state.labMode === '2d';
+
+        document.getElementById('grp-a33').style.display = is2D ? 'none' : 'flex';
+        document.getElementById('grp-a13').style.display = is2D ? 'none' : 'flex';
+        document.getElementById('grp-a23').style.display = is2D ? 'none' : 'flex';
+
+        const A3 = [
+          [a11, a12, a13],
+          [a12, a22, a23],
+          [a13, a23, a33]
+        ];
+        const A2 = [
+          [a11, a12],
+          [a12, a22]
+        ];
+
+        // Formula & Matrix Display
+        const polyTex = formatQuadFormTex(a11, a22, a33, a12, a13, a23, is2D);
+        const matTex = is2D
+          ? `A = \\begin{pmatrix} ${fmtNum(a11)} & ${fmtNum(a12)} \\\\ ${fmtNum(a12)} & ${fmtNum(a22)} \\end{pmatrix}`
+          : `A = \\begin{pmatrix} ${fmtNum(a11)} & ${fmtNum(a12)} & ${fmtNum(a13)} \\\\ ${fmtNum(a12)} & ${fmtNum(a22)} & ${fmtNum(a23)} \\\\ ${fmtNum(a13)} & ${fmtNum(a23)} & ${fmtNum(a33)} \\end{pmatrix}`;
+
+        const fEl = document.getElementById('labFormulaDisplay');
+        fEl.innerHTML = is2D
+          ? `$$\\varphi(x_1, x_2) = ${polyTex}$$ $$${matTex}, \\quad \\text{Sath tekisligi: } z = ${fmtNum(c)}$$`
+          : `$$\\varphi(x_1, x_2, x_3) = ${polyTex} = ${fmtNum(c)}$$ $$${matTex}$$`;
+
+        // Eigenvalues & Sylvester Minors
+        const aEl = document.getElementById('labAnalysisDisplay');
+        let eigenPairs = [];
+        let canonTex = '';
+        let sylText = '';
+        let geoType = '';
+
+        if (is2D) {
+          const tr = a11 + a22;
+          const dt = det2(A2);
+          const disc = Math.max(0, tr * tr - 4 * dt);
+          const l1 = (tr + Math.sqrt(disc)) / 2;
+          const l2 = (tr - Math.sqrt(disc)) / 2;
+          const d1 = a11, d2 = dt;
+          if (d1 > 0 && d2 > 0) sylText = 'Musbat aniqlangan (\\Delta_1 > 0, \\Delta_2 > 0)';
+          else if (d1 < 0 && d2 > 0) sylText = 'Manfiy aniqlangan (\\Delta_1 < 0, \\Delta_2 > 0)';
+          else if (Math.abs(d2) < 1e-7) sylText = 'Aynigan (\\Delta_2 = 0)';
+          else sylText = 'Ishorasi aniqlanmagan';
+
+          canonTex = `\\varphi = ${fmtNum(l1)}y_1^2 ${l2 >= 0 ? '+' : '-'} ${fmtNum(Math.abs(l2))}y_2^2`;
+          aEl.innerHTML = `$$${canonTex}$$<p style="margin:6px 0 0;font-size:0.9rem;"><strong>Xos sonlar:</strong> $\\lambda_1=${fmtNum(l1)}, \\ \\lambda_2=${fmtNum(l2)}$<br><strong>Minorlar:</strong> $\\Delta_1=${fmtNum(d1)}, \\ \\Delta_2=${fmtNum(d2)}$<br><strong>Xulosa:</strong> $${sylText}$</p>`;
+        } else {
+          eigenPairs = jacobiEigen3(A3);
+          const l1 = eigenPairs[0].val, l2 = eigenPairs[1].val, l3 = eigenPairs[2].val;
+          const d1 = a11, d2 = det2([[a11, a12], [a12, a22]]), d3 = det3(A3);
+
+          if (d1 > 0 && d2 > 0 && d3 > 0) sylText = 'Musbat aniqlangan';
+          else if (d1 < 0 && d2 > 0 && d3 < 0) sylText = 'Manfiy aniqlangan';
+          else if (Math.abs(d3) < 1e-6) sylText = 'Aynigan (\\det A = 0)';
+          else sylText = 'Ishorasi aniqlanmagan';
+
+          const posCount = [l1, l2, l3].filter(v => v > 1e-4).length;
+          const negCount = [l1, l2, l3].filter(v => v < -1e-4).length;
+          if (posCount === 3) geoType = c > 0 ? 'Ellipsoid' : (c === 0 ? 'Bitta nuqta (0,0,0)' : 'Bo‘sh sath (φ ≥ 0)');
+          else if (negCount === 3) geoType = c < 0 ? 'Ellipsoid' : (c === 0 ? 'Bitta nuqta (0,0,0)' : 'Bo‘sh sath (φ ≤ 0)');
+          else if (posCount === 2 && negCount === 1) geoType = c > 0 ? 'Bir pallali giperboloid' : (c < 0 ? 'Ikki pallali giperboloid' : 'Konus');
+          else if (posCount === 1 && negCount === 2) geoType = c < 0 ? 'Bir pallali giperboloid' : (c > 0 ? 'Ikki pallali giperboloid' : 'Konus');
+          else geoType = 'Silindrik / Aynigan sirt';
+
+          canonTex = `${fmtNum(l1)}y_1^2 ${l2 >= 0 ? '+' : '-'} ${fmtNum(Math.abs(l2))}y_2^2 ${l3 >= 0 ? '+' : '-'} ${fmtNum(Math.abs(l3))}y_3^2 = ${fmtNum(c)}`;
+          aEl.innerHTML = `$$${canonTex}$$<p style="margin:6px 0 0;font-size:0.9rem;"><strong>Xos sonlar:</strong> $\\lambda_1=${fmtNum(l1)}, \\ \\lambda_2=${fmtNum(l2)}, \\ \\lambda_3=${fmtNum(l3)}$<br><strong>Minorlar:</strong> $\\Delta_1=${fmtNum(d1)}, \\ \\Delta_2=${fmtNum(d2)}, \\ \\Delta_3=${fmtNum(d3)}$<br><strong>Tur / Sirt:</strong> ${sylText} — <strong>${geoType}</strong></p>`;
+        }
+
+        typesetTarget(fEl);
+        typesetTarget(aEl);
+
+        if (!window.Plotly) return;
+        const alertBox = document.getElementById('labEmptyAlert');
+
+        if (is2D) {
+          alertBox.style.display = 'none';
+          const N = 31, lim = 2.5;
+          const xs = [], ys = [], zs = [], zPlane = [];
+          for (let i = 0; i < N; i++) {
+            xs.push(-lim + (2 * lim * i) / (N - 1));
+            ys.push(-lim + (2 * lim * i) / (N - 1));
+          }
+          for (let j = 0; j < N; j++) {
+            const row = [], pRow = [];
+            for (let i = 0; i < N; i++) {
+              const x = xs[i], y = ys[j];
+              row.push(a11 * x * x + 2 * a12 * x * y + a22 * y * y);
+              pRow.push(c);
+            }
+            zs.push(row);
+            zPlane.push(pRow);
+          }
+          Plotly.react('lab3dPlot', [
+            {
+              type: 'surface', x: xs, y: ys, z: zs,
+              colorscale: [[0, '#E5EFE5'], [0.5, '#487E60'], [1, '#203D30']],
+              showscale: false, opacity: 0.92
+            },
+            {
+              type: 'surface', x: xs, y: ys, z: zPlane,
+              colorscale: [[0, '#D9C491'], [1, '#D9C491']],
+              showscale: false, opacity: 0.45
+            }
+          ], {
+            margin: { l: 0, r: 0, b: 0, t: 24 },
+            paper_bgcolor: '#FFFFFF',
+            scene: {
+              xaxis: { title: 'x₁', gridcolor: '#DCE4DB' },
+              yaxis: { title: 'x₂', gridcolor: '#DCE4DB' },
+              zaxis: { title: 'φ(x₁,x₂)', gridcolor: '#DCE4DB' }
+            }
+          }, { responsive: true });
+        } else {
+          // 3D Isosurface in (x1, x2, x3) space!
+          const M = 19, lim = 2.8;
+          const X = [], Y = [], Z = [], V = [];
+          let minV = Infinity, maxV = -Infinity;
+          for (let i = 0; i < M; i++) {
+            const x1 = -lim + (2 * lim * i) / (M - 1);
+            for (let j = 0; j < M; j++) {
+              const x2 = -lim + (2 * lim * j) / (M - 1);
+              for (let k = 0; k < M; k++) {
+                const x3 = -lim + (2 * lim * k) / (M - 1);
+                const val =
+                  a11 * x1 * x1 + a22 * x2 * x2 + a33 * x3 * x3 +
+                  2 * a12 * x1 * x2 + 2 * a13 * x1 * x3 + 2 * a23 * x2 * x3;
+                X.push(x1); Y.push(x2); Z.push(x3); V.push(val);
+                if (val < minV) minV = val;
+                if (val > maxV) maxV = val;
+              }
+            }
+          }
+
+          const traces = [];
+          const hasLevel = (c >= minV + 1e-4 && c <= maxV - 1e-4) && (maxV - minV > 1e-4);
+
+          if (hasLevel) {
+            alertBox.style.display = 'none';
+            traces.push({
+              type: 'isosurface',
+              x: X, y: Y, z: Z, value: V,
+              isomin: c,
+              isomax: c,
+              surface: { count: 1, fill: 0.85 },
+              colorscale: [[0, '#315B46'], [1, '#315B46']],
+              showscale: false,
+              caps: { x: { show: false }, y: { show: false }, z: { show: false } }
+            });
+          } else {
+            alertBox.style.display = 'block';
+            alertBox.innerHTML = `Diqqat: $[-2.8, 2.8]^3$ sohasida $\\varphi(x_1,x_2,x_3)$ qiymatlari $[${fmtNum(minV)}, ${fmtNum(maxV)}]$ oralig‘ida yotadi, shuning uchun $c=${fmtNum(c)}$ sath sirti bu sohada ko‘rinmaydi (yoki faqat koordinata boshida joylashgan). $c$ qiymatini o‘zgartirib ko‘ring.`;
+            typesetTarget(alertBox);
+          }
+
+          // Principal axes (eigenvectors)
+          const axisColors = ['#203D30', '#943427', '#1D4ED8'];
+          eigenPairs.forEach((ep, idx) => {
+            const v = ep.vec;
+            traces.push({
+              type: 'scatter3d',
+              mode: 'lines+text',
+              x: [-2.4 * v[0], 2.4 * v[0]],
+              y: [-2.4 * v[1], 2.4 * v[1]],
+              z: [-2.4 * v[2], 2.4 * v[2]],
+              line: { width: 5, color: axisColors[idx] },
+              text: ['', `q${idx + 1} (λ=${fmtNum(ep.val)})`],
+              textposition: 'top center',
+              name: `q${idx + 1}`
+            });
+          });
+
+          Plotly.react('lab3dPlot', traces, {
+            margin: { l: 0, r: 0, b: 0, t: 24 },
+            paper_bgcolor: '#FFFFFF',
+            scene: {
+              xaxis: { title: 'x₁', range: [-lim, lim], gridcolor: '#DCE4DB' },
+              yaxis: { title: 'x₂', range: [-lim, lim], gridcolor: '#DCE4DB' },
+              zaxis: { title: 'x₃', range: [-lim, lim], gridcolor: '#DCE4DB' },
+              aspectmode: 'cube',
+              camera: { eye: { x: 1.55, y: 1.45, z: 1.2 } }
+            },
+            showlegend: false
+          }, { responsive: true });
+        }
+      }
+
+      labIds.forEach(k => {
+        document.getElementById('sl-' + k).addEventListener('input', updateLab);
+      });
+
+      document.getElementById('labMode3D').addEventListener('click', () => {
+        state.labMode = '3d';
+        document.getElementById('labMode3D').classList.add('active');
+        document.getElementById('labMode2D').classList.remove('active');
+        updateLab();
+      });
+
+      document.getElementById('labMode2D').addEventListener('click', () => {
+        state.labMode = '2d';
+        document.getElementById('labMode2D').classList.add('active');
+        document.getElementById('labMode3D').classList.remove('active');
+        updateLab();
+      });
+
+      const labPresets = {
+        m214: { a11: 1, a22: 2, a33: 3, a12: 1, a13: 0, a23: 0, c: 4 },
+        m211: { a11: 1, a22: 2, a33: -3, a12: 2, a13: 0, a23: -3, c: 3 },
+        m213: { a11: 1, a22: 5, a33: 2, a12: 2, a13: 0, a23: -1, c: 4 },
+        negdef: { a11: -2, a22: -3, a33: -1, a12: 0, a13: 0, a23: 0, c: -3 }
+      };
+
+      document.querySelectorAll('.lab-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setLabParams(labPresets[btn.dataset.preset]);
+        });
+      });
+
+      document.getElementById('labResetBtn').addEventListener('click', () => {
+        setLabParams(labPresets.m214);
+      });
+
+      /* =========================================================
+         4. SECTION 10: SMART MATH WHITEBOARD
+      ========================================================= */
+      const boardCanvas = document.getElementById('boardCanvas');
+      const boardStage = document.getElementById('boardStage');
+      const boardFormulaLayer = document.getElementById('boardFormulaLayer');
+      const ctx = boardCanvas.getContext('2d');
+
+      const boardState = {
+        tool: 'pen',
+        color: '#203D30',
+        width: 3,
+        showGrid: false,
+        drawing: false,
+        strokes: [],
+        redoStack: [],
+        currentStroke: null,
+        formulas: []
+      };
+
+      function resizeBoardCanvas() {
+        const rect = boardStage.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        boardCanvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        boardCanvas.height = Math.max(200, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawBoard();
+      }
+
+      function drawGridOnCtx(targetCtx, w, h) {
+        targetCtx.save();
+        targetCtx.strokeStyle = '#E2EAD9';
+        targetCtx.lineWidth = 1;
+        const step = 28;
+        for (let x = step; x < w; x += step) {
+          targetCtx.beginPath();
+          targetCtx.moveTo(x, 0);
+          targetCtx.lineTo(x, h);
+          targetCtx.stroke();
+        }
+        for (let y = step; y < h; y += step) {
+          targetCtx.beginPath();
+          targetCtx.moveTo(0, y);
+          targetCtx.lineTo(w, y);
+          targetCtx.stroke();
+        }
+        // Center axes
+        targetCtx.strokeStyle = '#BDCEBE';
+        targetCtx.lineWidth = 1.5;
+        targetCtx.beginPath();
+        targetCtx.moveTo(w / 2, 0); targetCtx.lineTo(w / 2, h);
+        targetCtx.moveTo(0, h / 2); targetCtx.lineTo(w, h / 2);
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+
+      function drawStrokeOnCtx(targetCtx, s) {
+        if (!s || !s.points || s.points.length === 0) return;
+        targetCtx.save();
+        targetCtx.lineCap = 'round';
+        targetCtx.lineJoin = 'round';
+        targetCtx.strokeStyle = s.tool === 'eraser' ? '#FFFDF7' : s.color;
+        targetCtx.lineWidth = s.tool === 'eraser' ? s.width * 3.5 : s.width;
+        targetCtx.beginPath();
+        if (s.tool === 'line') {
+          const p0 = s.points[0];
+          const p1 = s.points[s.points.length - 1];
+          targetCtx.moveTo(p0.x, p0.y);
+          targetCtx.lineTo(p1.x, p1.y);
+        } else {
+          targetCtx.moveTo(s.points[0].x, s.points[0].y);
+          if (s.points.length === 1) {
+            targetCtx.lineTo(s.points[0].x + 0.01, s.points[0].y + 0.01);
+          } else {
+            for (let i = 1; i < s.points.length; i++) {
+              targetCtx.lineTo(s.points[i].x, s.points[i].y);
+            }
+          }
+        }
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+
+      function redrawBoard() {
+        const rect = boardStage.getBoundingClientRect();
+        const w = rect.width, h = rect.height;
+        ctx.fillStyle = '#FFFDF7';
+        ctx.fillRect(0, 0, w, h);
+        if (boardState.showGrid) drawGridOnCtx(ctx, w, h);
+        boardState.strokes.forEach(s => drawStrokeOnCtx(ctx, s));
+        if (boardState.currentStroke) drawStrokeOnCtx(ctx, boardState.currentStroke);
+      }
+
+      function getStagePos(e) {
+        const rect = boardStage.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      boardCanvas.addEventListener('pointerdown', (e) => {
+        boardCanvas.setPointerCapture(e.pointerId);
+        boardState.drawing = true;
+        boardState.redoStack = [];
+        const pt = getStagePos(e);
+        boardState.currentStroke = {
+          tool: boardState.tool,
+          color: boardState.color,
+          width: boardState.width,
+          points: [pt]
+        };
+        redrawBoard();
+      });
+
+      boardCanvas.addEventListener('pointermove', (e) => {
+        if (!boardState.drawing || !boardState.currentStroke) return;
+        const pt = getStagePos(e);
+        if (boardState.tool === 'line') {
+          boardState.currentStroke.points = [boardState.currentStroke.points[0], pt];
+        } else {
+          boardState.currentStroke.points.push(pt);
+        }
+        redrawBoard();
+      });
+
+      function finishStroke() {
+        if (!boardState.drawing) return;
+        boardState.drawing = false;
+        if (boardState.currentStroke) {
+          boardState.strokes.push(boardState.currentStroke);
+          boardState.currentStroke = null;
+          redrawBoard();
+        }
+      }
+
+      boardCanvas.addEventListener('pointerup', finishStroke);
+      boardCanvas.addEventListener('pointercancel', finishStroke);
+
+      document.querySelectorAll('.tool-btn[data-tool]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          boardState.tool = btn.dataset.tool;
+          document.querySelectorAll('.tool-btn[data-tool]').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.querySelectorAll('.color-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          boardState.color = sw.dataset.color;
+          document.querySelectorAll('.color-swatch').forEach(s => s.classList.toggle('active', s === sw));
+          if (boardState.tool === 'eraser') {
+            boardState.tool = 'pen';
+            document.querySelectorAll('.tool-btn[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === 'pen'));
+          }
+        });
+      });
+
+      document.getElementById('boardWidth').addEventListener('input', (e) => {
+        boardState.width = parseInt(e.target.value, 10);
+        document.getElementById('boardWidthLabel').textContent = boardState.width;
+      });
+
+      document.getElementById('boardGridBtn').addEventListener('click', (e) => {
+        boardState.showGrid = !boardState.showGrid;
+        e.target.textContent = '▦ To‘r: ' + (boardState.showGrid ? 'Bor' : 'Yo‘q');
+        e.target.classList.toggle('active', boardState.showGrid);
+        redrawBoard();
+      });
+
+      document.getElementById('boardUndoBtn').addEventListener('click', () => {
+        if (boardState.strokes.length > 0) {
+          boardState.redoStack.push(boardState.strokes.pop());
+          redrawBoard();
+        }
+      });
+
+      document.getElementById('boardRedoBtn').addEventListener('click', () => {
+        if (boardState.redoStack.length > 0) {
+          boardState.strokes.push(boardState.redoStack.pop());
+          redrawBoard();
+        }
+      });
+
+      document.getElementById('boardClearBtn').addEventListener('click', () => {
+        boardState.strokes = [];
+        boardState.redoStack = [];
+        boardState.formulas = [];
+        boardFormulaLayer.innerHTML = '';
+        redrawBoard();
+      });
+
+      // Formula Composer + Draggable Chips
+      const latexInput = document.getElementById('boardLatexInput');
+      const formulaPreview = document.getElementById('boardFormulaPreview');
+
+      function updateFormulaPreview() {
+        const tex = latexInput.value.trim();
+        if (!tex) {
+          formulaPreview.innerHTML = '<span style="color:#6c7d73;">Formula kiriting...</span>';
+          return;
+        }
+        if (window.MathJax && MathJax.tex2svg) {
+          try {
+            const node = MathJax.tex2svg(tex, { display: true });
+            formulaPreview.innerHTML = '';
+            formulaPreview.appendChild(node);
+          } catch (err) {
+            formulaPreview.textContent = tex;
+          }
+        } else {
+          formulaPreview.innerHTML = `$$${tex}$$`;
+          typesetTarget(formulaPreview);
+        }
+      }
+
+      latexInput.addEventListener('input', updateFormulaPreview);
+      document.querySelectorAll('.formula-tpl').forEach(btn => {
+        btn.addEventListener('click', () => {
+          latexInput.value = btn.dataset.tex;
+          updateFormulaPreview();
+        });
+      });
+
+      document.getElementById('boardPlaceFormulaBtn').addEventListener('click', () => {
+        const tex = latexInput.value.trim();
+        if (!tex) return;
+        const chip = document.createElement('div');
+        chip.className = 'board-formula-chip';
+        const offsetCount = boardState.formulas.length % 5;
+        chip.style.left = (24 + offsetCount * 28) + 'px';
+        chip.style.top = (24 + offsetCount * 24) + 'px';
+
+        if (window.MathJax && MathJax.tex2svg) {
+          const mjx = MathJax.tex2svg(tex, { display: true });
+          chip.appendChild(mjx);
+        } else {
+          chip.textContent = tex;
+        }
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'chip-del';
+        delBtn.textContent = '×';
+        delBtn.title = 'O‘chirish';
+        delBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          chip.remove();
+          boardState.formulas = boardState.formulas.filter(f => f.el !== chip);
+        });
+        chip.appendChild(delBtn);
+
+        // Dragging
+        let dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
+        chip.addEventListener('pointerdown', (ev) => {
+          if (ev.target === delBtn) return;
+          dragging = true;
+          chip.setPointerCapture(ev.pointerId);
+          startX = ev.clientX;
+          startY = ev.clientY;
+          origL = parseFloat(chip.style.left) || 0;
+          origT = parseFloat(chip.style.top) || 0;
+        });
+        chip.addEventListener('pointermove', (ev) => {
+          if (!dragging) return;
+          const stRect = boardStage.getBoundingClientRect();
+          const maxL = Math.max(0, stRect.width - chip.offsetWidth);
+          const maxT = Math.max(0, stRect.height - chip.offsetHeight);
+          const nl = Math.min(maxL, Math.max(0, origL + (ev.clientX - startX)));
+          const nt = Math.min(maxT, Math.max(0, origT + (ev.clientY - startY)));
+          chip.style.left = nl + 'px';
+          chip.style.top = nt + 'px';
+        });
+        chip.addEventListener('pointerup', () => { dragging = false; });
+
+        boardFormulaLayer.appendChild(chip);
+        boardState.formulas.push({ el: chip, tex });
+        addXP('board-used', 10);
+      });
+
+      document.getElementById('boardSaveBtn').addEventListener('click', async () => {
+        const rect = boardStage.getBoundingClientRect();
+        const w = Math.floor(rect.width), h = Math.floor(rect.height);
+        const scale = 2;
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = w * scale;
+        outCanvas.height = h * scale;
+        const octx = outCanvas.getContext('2d');
+        octx.scale(scale, scale);
+
+        octx.fillStyle = '#FFFDF7';
+        octx.fillRect(0, 0, w, h);
+        if (boardState.showGrid) drawGridOnCtx(octx, w, h);
+        boardState.strokes.forEach(s => drawStrokeOnCtx(octx, s));
+
+        // Render placed MathJax SVGs onto export canvas
+        for (const item of boardState.formulas) {
+          const chip = item.el;
+          const svg = chip.querySelector('svg');
+          const x = parseFloat(chip.style.left) || 0;
+          const y = parseFloat(chip.style.top) || 0;
+          const cw = chip.offsetWidth;
+          const ch = chip.offsetHeight;
+
+          // Card background
+          octx.save();
+          octx.fillStyle = 'rgba(255,253,247,0.96)';
+          octx.strokeStyle = '#315B46';
+          octx.lineWidth = 1.5;
+          octx.beginPath();
+          octx.roundRect(x, y, cw, ch, 10);
+          octx.fill();
+          octx.stroke();
+          octx.restore();
+
+          if (svg) {
+            try {
+              const svgRect = svg.getBoundingClientRect();
+              const cloned = svg.cloneNode(true);
+              cloned.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+              cloned.setAttribute('width', Math.max(20, Math.round(svgRect.width)));
+              cloned.setAttribute('height', Math.max(16, Math.round(svgRect.height)));
+              cloned.style.color = '#26352D';
+              const xml = new XMLSerializer().serializeToString(cloned);
+              const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+              const img = new Image();
+              await new Promise((res, rej) => {
+                img.onload = res;
+                img.onerror = rej;
+                img.src = dataUrl;
+              });
+              octx.drawImage(img, x + 12, y + 8, svgRect.width, svgRect.height);
+            } catch (e) {
+              // Fallback text if SVG serialization is blocked
+              octx.fillStyle = '#26352D';
+              octx.font = '14px monospace';
+              octx.fillText(item.tex, x + 12, y + 24);
+            }
+          }
+        }
+
+        const link = document.createElement('a');
+        link.download = 'quadratic-lab-doska.png';
+        link.href = outCanvas.toDataURL('image/png');
+        link.click();
+        addXP('board-save', 10);
+      });
+
+      /* =========================================================
+         5. SECTION 11: INTERACTIVE EXERCISES (4 TABS)
+      ========================================================= */
+      // Tab switching
+      document.querySelectorAll('#exTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#exTabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('#sec-11 .tab-panel').forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
+        });
+      });
+
+      // 5A. Matrix Input Exercises (from PDF 2.1.4.1, p. 22)
+      const matrixProblems = [
+        {
+          id: 'mat1',
+          source: '2.1.4.1, #1',
+          expr: '\\varphi = -2x_1^2 + 4x_1 x_3 + 2x_2^2 + 4x_2 x_3',
+          ans: [[-2, 0, 2], [0, 2, 2], [2, 2, 0]],
+          hint: '$x_1^2, x_2^2, x_3^2$ koeffitsiyentlari: $-2, 2, 0$. $x_1 x_2$ yo‘q ($0$), $x_1 x_3$ yarmi $= 2$, $x_2 x_3$ yarmi $= 2$.'
+        },
+        {
+          id: 'mat2',
+          source: '2.1.4.1, #2',
+          expr: '\\varphi = 3x_1^2 + 6x_1 x_2 - 4x_1 x_3 + 3x_2^2 + 6x_2 x_3 + 4x_3^2',
+          ans: [[3, 3, -2], [3, 3, 3], [-2, 3, 4]],
+          hint: 'Diagonal: $3, 3, 4$. Aralash hadlar yarmi: $a_{12}=6/2=3$, $a_{13}=-4/2=-2$, $a_{23}=6/2=3$.'
+        },
+        {
+          id: 'mat3',
+          source: '2.1.4.1, #13',
+          expr: '\\varphi = x_1^2 + 2x_1 x_3 + 2x_2^2 - 2x_2 x_3 + 3x_3^2',
+          ans: [[1, 0, 1], [0, 2, -1], [1, -1, 3]],
+          hint: 'Diagonal: $1, 2, 3$. $x_1 x_2$ yo‘q ($0$); $x_1 x_3$ yarmi $= 1$; $x_2 x_3$ yarmi $= -1$.'
+        },
+        {
+          id: 'mat4',
+          source: '2.1.4.1, #25',
+          expr: '\\varphi = -6x_1 x_2 - x_2^2 - 4x_2 x_3 + 2x_3^2',
+          ans: [[0, -3, 0], [-3, -1, -2], [0, -2, 2]],
+          hint: 'Diqqat: $x_1^2$ va $x_1 x_3$ hadlari yo‘q ($0$)! Diagonal: $0, -1, 2$. $a_{12}=-3$, $a_{23}=-2$.'
+        }
+      ];
+
+      function renderMatrixExercises() {
+        const box = document.getElementById('matrixExercisesContainer');
+        box.innerHTML = matrixProblems.map((p, idx) => `
+          <div class="subcard" style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong>Mashq ${idx + 1}. Matritsaning barcha 9 ta elementini kiriting:</strong>
+              <span class="badge-source">📘 Manba (${p.source})</span>
+            </div>
+            <div class="formula-box">$$${p.expr}$$</div>
+            <div>
+              <div class="matrix-grid-input" id="grid-${p.id}">
+                ${[0,1,2].map(r => [0,1,2].map(c => `<input type="number" step="0.5" class="matrix-cell" data-r="${r}" data-c="${c}" aria-label="a_${r+1}${c+1}" placeholder="a${r+1}${c+1}" />`).join('')).join('')}
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.__checkMatrix('${p.id}')">Tekshirish</button>
+              <button type="button" class="btn btn-light btn-sm" onclick="window.__fillMatrixHint('${p.id}')">Javobni to‘ldirish</button>
+            </div>
+            <div class="feedback" id="fb-${p.id}"></div>
+          </div>
+        `).join('');
+      }
+
+      window.__checkMatrix = function (id) {
+        const prob = matrixProblems.find(x => x.id === id);
+        const cells = document.querySelectorAll(`#grid-${id} .matrix-cell`);
+        let allOk = true;
+        cells.forEach(cell => {
+          const r = +cell.dataset.r, c = +cell.dataset.c;
+          const val = parseFloat(cell.value);
+          const expected = prob.ans[r][c];
+          if (!Number.isNaN(val) && Math.abs(val - expected) < 1e-6) {
+            cell.classList.add('ok'); cell.classList.remove('bad');
+          } else {
+            cell.classList.add('bad'); cell.classList.remove('ok');
+            allOk = false;
+          }
+        });
+        const fb = document.getElementById('fb-' + id);
+        if (allOk) {
+          fb.className = 'feedback ok';
+          fb.innerHTML = `<strong>Barakalla!</strong> Barcha 9 ta element to‘g‘ri topildi (+15 ball). ${prob.hint}`;
+          addXP(id, 15);
+        } else {
+          fb.className = 'feedback bad';
+          fb.innerHTML = `<strong>Qizil kataklarni tekshiring!</strong> Eslatma: diagonal elementlar $x_i^2$ koeffitsiyentiga, diagonaldan tashqarisi esa $x_i x_j$ koeffitsiyentining <em>yarmiga</em> teng. ${prob.hint}`;
+        }
+        typesetTarget(fb);
+      };
+
+      window.__fillMatrixHint = function (id) {
+        const prob = matrixProblems.find(x => x.id === id);
+        const cells = document.querySelectorAll(`#grid-${id} .matrix-cell`);
+        cells.forEach(cell => {
+          const r = +cell.dataset.r, c = +cell.dataset.c;
+          cell.value = prob.ans[r][c];
+          cell.classList.remove('bad'); cell.classList.add('ok');
+        });
+        const fb = document.getElementById('fb-' + id);
+        fb.className = 'feedback ok';
+        fb.innerHTML = `To‘g‘ri matritsa ko‘rsatildi. ${prob.hint}`;
+        typesetTarget(fb);
+      };
+
+      // 5B. Spot the Mistake Exercises
+      const errorProblems = [
+        {
+          id: 'err1',
+          title: '$\\varphi = 3x_1^2 + 6x_1 x_2 - 2x_2^2$ formasining matritsasini tuzish',
+          steps: [
+            '1-qadam: Diagonal elementlar $a_{11} = 3$ va $a_{22} = -2$.',
+            '2-qadam: Aralash had $6x_1 x_2$ dan $a_{12} = a_{21} = 6$ deb olamiz.',
+            '3-qadam: Matritsa $A = \\begin{pmatrix} 3 & 6 \\\\ 6 & -2 \\end{pmatrix}$ ko‘rinishda bo‘ladi.'
+          ],
+          wrongIdx: 1,
+          explanation: '2-qadamda xatolik bor! $x_1 x_2$ oldidagi $6$ koeffitsiyentni teng ikkiga bo‘lish kerak: $a_{12} = a_{21} = \\frac{6}{2} = 3$. Aks holda $X^T A X$ da $12 x_1 x_2$ hosil bo‘ladi.'
+        },
+        {
+          id: 'err2',
+          title: '$\\varphi = -2x_1^2 + 2x_1 x_2 - 3x_2^2 - 2x_3^2$ formasini Silvestr mezoni bilan tekshirish',
+          steps: [
+            '1-qadam: Matritsa $A = \\begin{pmatrix} -2 & 1 & 0 \\\\ 1 & -3 & 0 \\\\ 0 & 0 & -2 \\end{pmatrix}$.',
+            '2-qadam: $\\Delta_1 = -2 < 0$, $\\Delta_2 = (-2)(-3) - 1 = 5 > 0$, $\\Delta_3 = -10 < 0$.',
+            '3-qadam: Minorlar ishorasi har xil ($-2 < 0, \\ 5 > 0, \\ -10 < 0$) bo‘lgani uchun forma ishorasi aniqlanmagan.'
+          ],
+          wrongIdx: 2,
+          explanation: '3-qadam xato! Teorema 2.1.2 ga ko‘ra, manfiy aniqlanganlik uchun minorlar ishorasi aynan $\\Delta_1 < 0, \\ \\Delta_2 > 0, \\ \\Delta_3 < 0$ tarzida almashinib kelishi kerak! Demak, bu forma <strong>manfiy aniqlangan</strong>.'
+        },
+        {
+          id: 'err3',
+          title: '$A = \\begin{pmatrix} 3 & 1 \\\\ 1 & 3 \\end{pmatrix}$ ni ortogonal almashtirish bilan diagonallashtirish (Misol 1.3.3)',
+          steps: [
+            '1-qadam: $\\det(A-\\lambda E) = (3-\\lambda)^2 - 1 = 0 \\implies \\lambda_1 = 2, \\ \\lambda_2 = 4$.',
+            '2-qadam: Xos vektorlar $\\lambda_1=2$ da $v^{(1)} = (1; -1)^T$, $\\lambda_2=4$ da $v^{(2)} = (1; 1)^T$.',
+            '3-qadam: Ortogonal matritsa $Q = \\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix}$ bo‘ladi, chunki ustunlar o‘zaro perpendikulyar.'
+          ],
+          wrongIdx: 2,
+          explanation: '3-qadamda xato! Ustunlar perpendikulyar bo‘lsa ham, ularni <strong>normallash</strong> (uzunligi $\\sqrt{1^2+1^2}=\\sqrt{2}$ ga bo‘lish) unutilgan! To‘g‘ri matritsa: $Q = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix}$.'
+        }
+      ];
+
+      function renderErrorExercises() {
+        const box = document.getElementById('errorExercisesContainer');
+        box.innerHTML = errorProblems.map((p, idx) => `
+          <div class="subcard" style="margin-bottom:16px;">
+            <strong>Topshiriq ${idx + 1}. Qaysi qadamda matematik xato bor? Bosib tanlang:</strong>
+            <p style="margin:6px 0 10px;">${p.title}</p>
+            <div style="display:grid;gap:8px;">
+              ${p.steps.map((st, sIdx) => `
+                <button type="button" class="match-card" onclick="window.__checkError('${p.id}', ${sIdx}, this)">${st}</button>
+              `).join('')}
+            </div>
+            <div class="feedback" id="err-fb-${p.id}"></div>
+          </div>
+        `).join('');
+      }
+
+      window.__checkError = function (id, chosenIdx, btnEl) {
+        const p = errorProblems.find(x => x.id === id);
+        const parent = btnEl.parentElement;
+        parent.querySelectorAll('button').forEach(b => b.classList.remove('selected', 'wrong', 'matched'));
+        const fb = document.getElementById('err-fb-' + id);
+        if (chosenIdx === p.wrongIdx) {
+          btnEl.classList.add('matched');
+          fb.className = 'feedback ok';
+          fb.innerHTML = `<strong>To‘g‘ri topdingiz! (+15 ball)</strong> ${p.explanation}`;
+          addXP(id, 15);
+        } else {
+          btnEl.classList.add('wrong');
+          fb.className = 'feedback bad';
+          fb.innerHTML = `Yo‘q, bu qadam to‘g‘ri bajarilgan. Boshqa qadamni sinchiklab tekshiring!`;
+        }
+        typesetTarget(fb);
+      };
+
+      // 5C. Guided Step-by-Step Solver
+      const guidedProblems = [
+        {
+          id: 'gd1',
+          title: '1-masala (Manba 2.1.4.2 #3): $\\varphi = 5x^2 + 2xy + 5y^2$ formani ortogonal almashtirish bilan kanonik ko‘rinishga keltiring.',
+          steps: [
+            {
+              prompt: '1-qadam: Formaning $2 \\times 2$ matritsasida $a_{12}$ elementi nechaga teng?',
+              type: 'number',
+              ans: 1,
+              hint: '$2xy$ oldidagi $2$ sonini ikkiga bo‘ling.'
+            },
+            {
+              prompt: '2-qadam: $\\det(A - \\lambda E) = (5-\\lambda)^2 - 1 = 0$ tenglamadan kichik va katta xos sonlarni tanlang:',
+              type: 'choice',
+              options: ['λ₁ = 4, λ₂ = 6', 'λ₁ = 2, λ₂ = 8', 'λ₁ = 5, λ₂ = 1'],
+              ansIdx: 0,
+              hint: '$(5-\\lambda)^2 = 1 \\implies 5-\\lambda = \\pm 1$.'
+            },
+            {
+              prompt: '3-qadam: Kanonik ko‘rinish va formaning turini tanlang:',
+              type: 'choice',
+              options: ['φ = 4y₁² + 6y₂² — musbat aniqlangan', 'φ = 4y₁² - 6y₂² — ishorasi aniqlanmagan', 'φ = -4y₁² - 6y₂² — manfiy aniqlangan'],
+              ansIdx: 0,
+              hint: 'Ikkala xos son ham musbat: $4 > 0$ va $6 > 0$.'
+            }
+          ]
+        },
+        {
+          id: 'gd2',
+          title: '2-masala (Manba 2.1.4.3 #3): $\\varphi = 5x_1^2 - 4x_1 x_2 + 2x_1 x_3 + 3x_2^2 + 3x_3^2$ formani Silvestr mezoni bilan tekshiring.',
+          steps: [
+            {
+              prompt: '1-qadam: Birinchi bosh minor $\\Delta_1 = a_{11}$ qiymatini kiriting:',
+              type: 'number',
+              ans: 5,
+              hint: '$x_1^2$ oldidagi koeffitsiyent.'
+            },
+            {
+              prompt: '2-qadam: Ikkinchi bosh minor $\\Delta_2 = \\begin{vmatrix} 5 & -2 \\\\ -2 & 3 \\end{vmatrix}$ ni hisoblang:',
+              type: 'number',
+              ans: 11,
+              hint: '$5 \\cdot 3 - (-2)(-2) = 15 - 4$.'
+            },
+            {
+              prompt: '3-qadam: $\\Delta_3 = \\det A = 30 > 0$ ekanini bilgan holda xulosa qiling:',
+              type: 'choice',
+              options: ['Forma musbat aniqlangan', 'Forma manfiy aniqlangan', 'Forma ishorasi aniqlanmagan'],
+              ansIdx: 0,
+              hint: '$\\Delta_1=5>0, \\ \\Delta_2=11>0, \\ \\Delta_3=30>0$.'
+            }
+          ]
+        }
+      ];
+
+      function renderGuidedExercises() {
+        const box = document.getElementById('guidedExercisesContainer');
+        box.innerHTML = guidedProblems.map(p => `
+          <div class="subcard" style="margin-bottom:18px;" id="gd-wrap-${p.id}">
+            <p style="font-weight:700;margin-bottom:12px;">${p.title}</p>
+            ${p.steps.map((st, idx) => `
+              <div class="step-row" id="gd-${p.id}-${idx}" style="margin-bottom:10px;${idx > 0 ? 'opacity:0.55;' : ''}">
+                <div class="step-row-title">${idx + 1}-bosqich</div>
+                <p style="margin:4px 0 8px;">${st.prompt}</p>
+                ${st.type === 'number'
+                  ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                       <input type="number" class="matrix-cell" style="width:96px;" id="gd-in-${p.id}-${idx}" ${idx > 0 ? 'disabled' : ''} />
+                       <button type="button" class="btn btn-primary btn-sm" id="gd-btn-${p.id}-${idx}" ${idx > 0 ? 'disabled' : ''} onclick="window.__checkGuided('${p.id}', ${idx})">Tekshirish</button>
+                       <button type="button" class="btn btn-light btn-sm" onclick="window.__hintGuided('${p.id}', ${idx})">Maslahat</button>
+                     </div>`
+                  : `<div style="display:flex;gap:8px;flex-wrap:wrap;">
+                       ${st.options.map((opt, oIdx) => `<button type="button" class="tool-btn gd-opt-${p.id}-${idx}" ${idx > 0 ? 'disabled' : ''} onclick="window.__checkGuidedChoice('${p.id}', ${idx}, ${oIdx}, this)">${opt}</button>`).join('')}
+                       <button type="button" class="btn btn-light btn-sm" onclick="window.__hintGuided('${p.id}', ${idx})">Maslahat</button>
+                     </div>`
+                }
+                <div class="feedback" id="gd-fb-${p.id}-${idx}"></div>
+              </div>
+            `).join('')}
+          </div>
+        `).join('');
+      }
+
+      function unlockGuidedStep(pid, nextIdx) {
+        const row = document.getElementById(`gd-${pid}-${nextIdx}`);
+        if (!row) {
+          addXP(pid, 20);
+          return;
+        }
+        row.style.opacity = '1';
+        const inp = document.getElementById(`gd-in-${pid}-${nextIdx}`);
+        const btn = document.getElementById(`gd-btn-${pid}-${nextIdx}`);
+        if (inp) inp.disabled = false;
+        if (btn) btn.disabled = false;
+        document.querySelectorAll(`.gd-opt-${pid}-${nextIdx}`).forEach(b => b.disabled = false);
+      }
+
+      window.__checkGuided = function (pid, idx) {
+        const p = guidedProblems.find(x => x.id === pid);
+        const st = p.steps[idx];
+        const val = parseFloat(document.getElementById(`gd-in-${pid}-${idx}`).value);
+        const fb = document.getElementById(`gd-fb-${pid}-${idx}`);
+        if (!Number.isNaN(val) && Math.abs(val - st.ans) < 1e-6) {
+          fb.className = 'feedback ok';
+          fb.innerHTML = 'To‘g‘ri! Keyingi bosqich ochildi. ✓';
+          unlockGuidedStep(pid, idx + 1);
+        } else {
+          fb.className = 'feedback bad';
+          fb.innerHTML = 'Noto‘g‘ri. Maslahat: ' + st.hint;
+        }
+        typesetTarget(fb);
+      };
+
+      window.__checkGuidedChoice = function (pid, idx, oIdx, btnEl) {
+        const p = guidedProblems.find(x => x.id === pid);
+        const st = p.steps[idx];
+        const fb = document.getElementById(`gd-fb-${pid}-${idx}`);
+        if (oIdx === st.ansIdx) {
+          btnEl.classList.add('active');
+          fb.className = 'feedback ok';
+          fb.innerHTML = idx === p.steps.length - 1 ? 'Barakalla! Masala to‘liq yechildi (+20 ball). ✓' : 'To‘g‘ri! Keyingi bosqich ochildi. ✓';
+          unlockGuidedStep(pid, idx + 1);
+        } else {
+          fb.className = 'feedback bad';
+          fb.innerHTML = 'Qayta o‘ylab ko‘ring. Maslahat: ' + st.hint;
+        }
+        typesetTarget(fb);
+      };
+
+      window.__hintGuided = function (pid, idx) {
+        const p = guidedProblems.find(x => x.id === pid);
+        const fb = document.getElementById(`gd-fb-${pid}-${idx}`);
+        fb.className = 'feedback ok';
+        fb.innerHTML = '💡 Maslahat: ' + p.steps[idx].hint;
+        typesetTarget(fb);
+      };
+
+      // 5D. Curated Source Bank (2.1.4)
+      const bankProblems = [
+        {
+          src: '2.1.4.2 #6 (23-bet)',
+          q: '$\\varphi = 3x^2 - 4xy + 3y^2$ formani ortogonal almashtirish bilan kanonik ko‘rinishga keltiring va turini aniqlang.',
+          sol: '$A = \\begin{pmatrix} 3 & -2 \\\\ -2 & 3 \\end{pmatrix}$. $\\det(A-\\lambda E) = (3-\\lambda)^2 - 4 = 0 \\implies \\lambda_1 = 1, \\ \\lambda_2 = 5$. Xos vektorlar: $\\lambda_1=1 \\to \\frac{1}{\\sqrt{2}}(1;1)^T$, $\\lambda_2=5 \\to \\frac{1}{\\sqrt{2}}(1;-1)^T$. Kanonik ko‘rinish: $\\varphi = y_1^2 + 5y_2^2$ (<strong>musbat aniqlangan</strong>).'
+        },
+        {
+          src: '2.1.4.2 #17 (23-bet)',
+          q: '$\\varphi = 3x^2 - 8xy - 3y^2$ formani kanonik ko‘rinishga keltiring va turini aniqlang.',
+          sol: '$A = \\begin{pmatrix} 3 & -4 \\\\ -4 & -3 \\end{pmatrix}$. $\\lambda^2 - 25 = 0 \\implies \\lambda_1 = -5, \\ \\lambda_2 = 5$. Normallangan xos vektorlar: $\\frac{1}{\\sqrt{5}}(1;2)^T$ va $\\frac{1}{\\sqrt{5}}(-2;1)^T$. Kanonik ko‘rinish: $\\varphi = -5y_1^2 + 5y_2^2$ (<strong>ishorasi aniqlanmagan</strong>).'
+        },
+        {
+          src: '2.1.4.3 #4 (24-bet)',
+          q: 'Silvestr mezoni bilan $\\varphi = 4x_1^2 - 4x_1 x_2 + 4x_1 x_3 + 4x_2^2 - 4x_2 x_3 + 4x_3^2$ formaning musbat aniqlanganligini tekshiring.',
+          sol: '$A = \\begin{pmatrix} 4 & -2 & 2 \\\\ -2 & 4 & -2 \\\\ 2 & -2 & 4 \\end{pmatrix}$. Minorlar: $\\Delta_1 = 4 > 0$, $\\Delta_2 = 16 - 4 = 12 > 0$, $\\Delta_3 = \\det A = 32 > 0$. Barchasi musbat $\\implies$ <strong>musbat aniqlangan</strong>.'
+        },
+        {
+          src: '2.1.4.3 #8 (24-bet)',
+          q: 'Silvestr mezoni bilan $\\varphi = 4x_1^2 - 2x_1 x_3 + 2x_2^2 + 3x_3^2$ formaning musbat aniqlanganligini tekshiring.',
+          sol: '$A = \\begin{pmatrix} 4 & 0 & -1 \\\\ 0 & 2 & 0 \\\\ -1 & 0 & 3 \\end{pmatrix}$. $\\Delta_1 = 4 > 0$, $\\Delta_2 = 8 > 0$, $\\Delta_3 = 2(12 - 1) = 22 > 0$. Demak, <strong>musbat aniqlangan</strong>.'
+        }
+      ];
+
+      function renderBankExercises() {
+        const box = document.getElementById('bankExercisesContainer');
+        box.innerHTML = bankProblems.map((b, i) => `
+          <div class="subcard" style="margin-bottom:14px;">
+            <span class="badge-source">📘 Manba: ${b.src}</span>
+            <p style="margin:8px 0;">${b.q}</p>
+            <button type="button" class="btn btn-soft btn-sm" onclick="window.__toggleBank(${i}, this)">Yechimni ko‘rsatish</button>
+            <div class="feedback" id="bank-sol-${i}" style="background:#FAF7EE;border:1px solid var(--border-soft);color:var(--text-main);"></div>
+          </div>
+        `).join('');
+      }
+
+      window.__toggleBank = function (i, btn) {
+        const el = document.getElementById('bank-sol-' + i);
+        if (el.style.display === 'block') {
+          el.style.display = 'none';
+          btn.textContent = 'Yechimni ko‘rsatish';
+        } else {
+          el.style.display = 'block';
+          el.innerHTML = bankProblems[i].sol;
+          btn.textContent = 'Yechimni yashirish';
+          typesetTarget(el);
+        }
+      };
+
+      /* =========================================================
+         6. SECTION 12: MINI-GAME ("KANONIK JUFTLIK")
+      ========================================================= */
+      const gameRounds = [
+        {
+          pairs: [
+            { l: '$\\varphi = 2x^2 + 4xy + 5y^2$', r: '$A = \\begin{pmatrix} 2 & 2 \\\\ 2 & 5 \\end{pmatrix}$', info: '$2a_{12}=4 \\implies a_{12}=2$.' },
+            { l: '$\\varphi = 3x^2 - 8xy - 3y^2$', r: '$A = \\begin{pmatrix} 3 & -4 \\\\ -4 & -3 \\end{pmatrix}$', info: '$-8/2 = -4$.' },
+            { l: '$\\varphi = 6xy$', r: '$A = \\begin{pmatrix} 0 & 3 \\\\ 3 & 0 \\end{pmatrix}$', info: 'Kvadrat hadlar yo‘q ($0$), $6/2=3$.' },
+            { l: '$\\varphi = -4x^2 - 2xy - 4y^2$', r: '$A = \\begin{pmatrix} -4 & -1 \\\\ -1 & -4 \\end{pmatrix}$', info: '$-2/2 = -1$.' },
+            { l: '$\\varphi = 5x^2 + 2xy + 5y^2$', r: '$A = \\begin{pmatrix} 5 & 1 \\\\ 1 & 5 \\end{pmatrix}$', info: '$2/2 = 1$.' }
+          ]
+        },
+        {
+          pairs: [
+            { l: '$\\varphi = 2x^2 + 4xy + 5y^2$', r: '$\\varphi = y_1^2 + 6y_2^2$', info: '$A=\\begin{pmatrix}2&2\\\\2&5\\end{pmatrix}$ xos sonlari: $1$ va $6$.' },
+            { l: '$\\varphi = 5x^2 + 2xy + 5y^2$', r: '$\\varphi = 4y_1^2 + 6y_2^2$', info: '$\\lambda_1=4, \\lambda_2=6$.' },
+            { l: '$\\varphi = 3x^2 - 4xy + 3y^2$', r: '$\\varphi = y_1^2 + 5y_2^2$', info: '$\\lambda_1=1, \\lambda_2=5$.' },
+            { l: '$\\varphi = -4x^2 - 2xy - 4y^2$', r: '$\\varphi = -5y_1^2 - 3y_2^2$', info: '$\\lambda_1=-5, \\lambda_2=-3$.' },
+            { l: '$\\varphi = 6xy$', r: '$\\varphi = 3y_1^2 - 3y_2^2$', info: '$\\lambda^2 - 9 = 0 \\implies \\pm 3$.' }
+          ]
+        },
+        {
+          pairs: [
+            { l: '$\\varphi = x_1^2 + 2x_2^2 + 3x_3^2 + 2x_1 x_2$', r: 'Musbat aniqlangan ($\\Delta=1,1,3$)', info: 'Misol 2.1.4: barcha minorlar $> 0$.' },
+            { l: '$\\varphi = -4x^2 - 2xy - 4y^2$', r: 'Manfiy aniqlangan ($\\Delta=-4, 15$)', info: '$\\Delta_1 < 0, \\Delta_2 > 0$.' },
+            { l: '$\\varphi = 3x^2 - 8xy - 3y^2$', r: 'Ishorasi aniqlanmagan ($\\Delta=3, -25$)', info: '$\\Delta_2 = -9 - 16 = -25 < 0$.' },
+            { l: '$\\varphi = x_1^2 - 2x_1 x_2 - 2x_1 x_3 + 5x_2^2 - 4x_2 x_3 + x_3^2$', r: 'Aniqlanmagan ($\\Delta=1, 4, -9$)', info: '2.1.4.3 #1: $\\Delta_3 = -9 < 0$.' },
+            { l: '$\\varphi = 4x_1^2 - 2x_1 x_3 + 2x_2^2 + 3x_3^2$', r: 'Musbat aniqlangan ($\\Delta=4, 8, 22$)', info: '2.1.4.3 #8: barcha minorlar $> 0$.' }
+          ]
+        }
+      ];
+
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function loadGameRound(rIdx) {
+        state.gameRound = rIdx;
+        state.gameMatched = 0;
+        state.gameSelectedLeft = null;
+        state.gameSelectedRight = null;
+        document.querySelectorAll('.game-round-btn').forEach(b => {
+          const active = +b.dataset.round === rIdx;
+          b.className = active ? 'btn btn-primary btn-sm game-round-btn' : 'btn btn-soft btn-sm game-round-btn';
+        });
+        document.getElementById('gameStats').textContent = `Topildi: 0 / 5 | Seriya: ${state.gameStreak}`;
+        const fb = document.getElementById('gameFeedback');
+        fb.className = 'feedback';
+
+        const pairs = gameRounds[rIdx].pairs;
+        const leftOrder = shuffleArray(pairs.map((p, idx) => ({ idx, text: p.l })));
+        const rightOrder = shuffleArray(pairs.map((p, idx) => ({ idx, text: p.r })));
+
+        const leftBox = document.getElementById('gameLeft');
+        const rightBox = document.getElementById('gameRight');
+        leftBox.innerHTML = leftOrder.map(it => `<button type="button" class="match-card" data-side="l" data-idx="${it.idx}">${it.text}</button>`).join('');
+        rightBox.innerHTML = rightOrder.map(it => `<button type="button" class="match-card" data-side="r" data-idx="${it.idx}">${it.text}</button>`).join('');
+
+        document.querySelectorAll('#gameBoard .match-card').forEach(card => {
+          card.addEventListener('click', () => handleGameClick(card));
+        });
+
+        typesetTarget(document.getElementById('gameBoard'));
+      }
+
+      function handleGameClick(card) {
+        if (card.classList.contains('matched')) return;
+        const side = card.dataset.side;
+        if (side === 'l') {
+          document.querySelectorAll('#gameLeft .match-card').forEach(c => c.classList.remove('selected', 'wrong'));
+          card.classList.add('selected');
+          state.gameSelectedLeft = card;
+        } else {
+          document.querySelectorAll('#gameRight .match-card').forEach(c => c.classList.remove('selected', 'wrong'));
+          card.classList.add('selected');
+          state.gameSelectedRight = card;
+        }
+
+        if (state.gameSelectedLeft && state.gameSelectedRight) {
+          const lCard = state.gameSelectedLeft;
+          const rCard = state.gameSelectedRight;
+          const lIdx = +lCard.dataset.idx;
+          const rIdx = +rCard.dataset.idx;
+          const fb = document.getElementById('gameFeedback');
+
+          if (lIdx === rIdx) {
+            lCard.classList.remove('selected');
+            rCard.classList.remove('selected');
+            lCard.classList.add('matched');
+            rCard.classList.add('matched');
+            lCard.disabled = true;
+            rCard.disabled = true;
+            state.gameMatched++;
+            state.gameStreak++;
+            addXP(`game-${state.gameRound}-${lIdx}`, 10);
+            fb.className = 'feedback ok';
+            fb.innerHTML = `<strong>Mos keldi! ✓</strong> ${gameRounds[state.gameRound].pairs[lIdx].info}`;
+          } else {
+            lCard.classList.remove('selected');
+            rCard.classList.remove('selected');
+            lCard.classList.add('wrong');
+            rCard.classList.add('wrong');
+            state.gameStreak = 0;
+            fb.className = 'feedback bad';
+            fb.innerHTML = 'Mos kelmadi! Koeffitsiyentlarni yoki xos sonlarni qayta tekshiring.';
+            setTimeout(() => {
+              lCard.classList.remove('wrong');
+              rCard.classList.remove('wrong');
+            }, 600);
+          }
+
+          state.gameSelectedLeft = null;
+          state.gameSelectedRight = null;
+          document.getElementById('gameStats').textContent = `Topildi: ${state.gameMatched} / 5 | Seriya: ${state.gameStreak}`;
+          typesetTarget(fb);
+        }
+      }
+
+      document.querySelectorAll('.game-round-btn').forEach(btn => {
+        btn.addEventListener('click', () => loadGameRound(+btn.dataset.round));
+      });
+
+      /* =========================================================
+         7. SECTION 13: FINAL TEST (12 QUESTIONS)
+      ========================================================= */
+      const quizQuestions = [
+        {
+          q: '1. Kvadratik formaning $A=(a_{ij})$ matritsasi qanday xossaga ega bo‘lishi shart?',
+          opts: ['Diagonal matritsa bo‘lishi', 'Simmetrik matritsa bo‘lishi ($a_{ij} = a_{ji}$)', 'Determinanti $1$ ga teng bo‘lishi', 'Faqat musbat sonlardan iborat bo‘lishi'],
+          ans: 1,
+          exp: 'Ta‘rif 2.1.1 ga ko‘ra, kvadratik formaning matritsasi simmetrik ($a_{ij}=a_{ji}$) bo‘ladi.'
+        },
+        {
+          q: '2. $\\varphi = 3x_1^2 - 10x_1 x_2 + 4x_2^2$ formaning $a_{12}$ elementi nechaga teng?',
+          opts: ['$-10$', '$-5$', '$5$', '$10$'],
+          ans: 1,
+          exp: 'Eslatma 2.1.1 ga ko‘ra, diagonaldan tashqari element $x_1 x_2$ koeffitsiyentining yarmiga teng: $-10 / 2 = -5$.'
+        },
+        {
+          q: '3. $\\varphi = x_1^2 + 2x_2^2 - 3x_3^2 + 4x_1 x_2 - 6x_2 x_3$ formaning $a_{13}$ elementi nechaga teng?',
+          opts: ['$0$', '$2$', '$-3$', '$4$'],
+          ans: 0,
+          exp: 'Formada $x_1 x_3$ hadi qatnashmagani uchun $a_{13} = a_{31} = 0$.'
+        },
+        {
+          q: '4. Qaysi ifoda kanonik ko‘rinishda yozilgan?',
+          opts: ['$\\varphi = y_1^2 + 2y_1 y_2 + y_2^2$', '$\\varphi = 3y_1^2 - 5y_2^2 + y_3^2$', '$\\varphi = y_1^2 + 4y_2 + y_3^2$', '$\\varphi = y_1^2 + y_2^2 + 7$'],
+          ans: 1,
+          exp: 'Ta‘rif 2.1.2 ga ko‘ra, kanonik ko‘rinishda faqat o‘zgaruvchilar kvadratlari $\\lambda_1 y_1^2 + \\dots + \\lambda_n y_n^2$ qatnashadi.'
+        },
+        {
+          q: '5. Ortogonal almashtirish usulida ($X = QY$) kanonik ko‘rinish koeffitsiyentlari $\\lambda_i$ nima?',
+          opts: ['$A$ matritsaning bosh diagonal elementlari', '$A$ matritsaning xos sonlari', '$Q$ matritsaning determinantlari', 'Aralash hadlar yarmi'],
+          ans: 1,
+          exp: 'Teorema 2.1.1 ga ko‘ra, $\\lambda_i$ — $A$ matritsaning xos sonlari, $Q$ ustunlari esa normallangan xos vektorlardir.'
+        },
+        {
+          q: '6. $\\varphi = 5x^2 + 2xy + 5y^2$ formaning xos sonlari qaysilar?',
+          opts: ['$4$ va $6$', '$5$ va $2$', '$1$ va $6$', '$-4$ va $6$'],
+          ans: 0,
+          exp: '$A = \\begin{pmatrix}5&1\\\\1&5\\end{pmatrix}$, $(5-\\lambda)^2 - 1 = 0 \\implies \\lambda_1 = 4, \\ \\lambda_2 = 6$.'
+        },
+        {
+          q: '7. Ortogonal $Q$ matritsaga doim qaysi tenglik o‘rinli?',
+          opts: ['$Q^2 = E$', '$Q^T = -Q$', '$Q^T = Q^{-1}$', '$\\det Q = 0$'],
+          ans: 2,
+          exp: 'Ortogonal matritsaning teskari matritsasi uning transponirlanganiga teng: $Q^T Q = E \\implies Q^{-1} = Q^T$.'
+        },
+        {
+          q: '8. $\\varphi = x_1^2 + 4x_1 x_2 + 5x_2^2$ ifodani Lagranj usulida yig‘ganda qanday natija chiqadi?',
+          opts: ['$(x_1+2x_2)^2 + x_2^2$', '$(x_1+4x_2)^2 + x_2^2$', '$(x_1+2x_2)^2 - x_2^2$', '$(x_1+x_2)^2 + 4x_2^2$'],
+          ans: 0,
+          exp: '$(x_1 + 2x_2)^2 = x_1^2 + 4x_1 x_2 + 4x_2^2$, demak $5x_2^2$ dan yana $x_2^2$ ortib qoladi.'
+        },
+        {
+          q: '9. Silvestr mezoniga ko‘ra, 3 o‘zgaruvchili forma <strong>musbat aniqlangan</strong> bo‘lishi uchun:',
+          opts: ['$\\Delta_1 > 0, \\Delta_2 > 0, \\Delta_3 > 0$', '$\\Delta_1 < 0, \\Delta_2 > 0, \\Delta_3 < 0$', 'Faqat $\\Delta_3 > 0$', '$\\operatorname{tr} A > 0$'],
+          ans: 0,
+          exp: 'Teorema 2.1.2 ga ko‘ra, barcha bosh burchak minorlari $\\Delta_1, \\Delta_2, \\dots, \\Delta_n$ qat‘iy musbat bo‘lishi zarur va yetarli.'
+        },
+        {
+          q: '10. Agar 3 o‘zgaruvchili formada $\\Delta_1 = -2, \\ \\Delta_2 = 5, \\ \\Delta_3 = -10$ bo‘lsa, forma qanday turga kiradi?',
+          opts: ['Musbat aniqlangan', 'Manfiy aniqlangan', 'Ishorasi aniqlanmagan', 'Aynigan'],
+          ans: 1,
+          exp: 'Minorlar ishorasi $\\Delta_1 < 0, \\ \\Delta_2 > 0, \\ \\Delta_3 < 0$ tarzida almashinib kelgani uchun forma <strong>manfiy aniqlangan</strong>.'
+        },
+        {
+          q: '11. $\\varphi = x_1^2 - 2x_1 x_2 - 2x_1 x_3 + 5x_2^2 - 4x_2 x_3 + x_3^2$ (2.1.4.3 #1) forma musbat aniqlanganmi?',
+          opts: ['Ha, chunki $\\Delta_1=1>0, \\Delta_2=4>0$', 'Yo‘q, chunki $\\Delta_3 = -9 < 0$', 'Ha, chunki kvadrat hadlari musbat', 'Aniqlab bo‘lmaydi'],
+          ans: 1,
+          exp: '$\\Delta_1=1>0, \\ \\Delta_2=4>0$, lekin $\\Delta_3 = \\det A = -9 < 0$ bo‘lgani uchun forma musbat aniqlangan emas.'
+        },
+        {
+          q: '12. Manba (2.1.3) ga ko‘ra, anomaliyalarni aniqlashda ishlatiladigan Mahalanobis masofasi $d^2 = (x-\\mu)^T \\Sigma^{-1} (x-\\mu)$ qanday kvadratik forma?',
+          opts: ['Manfiy aniqlangan', 'Ishorasi aniqlanmagan', 'Musbat aniqlangan', 'Nolga teng forma'],
+          ans: 2,
+          exp: 'Manba 2.1.3 (21-bet): Mahalanobis masofasi musbat aniqlangan kvadratik formadir ($d^2 > 0$ barcha $x \\neq \\mu$ lar uchun).'
+        }
+      ];
+
+      function renderQuiz() {
+        const box = document.getElementById('quizContainer');
+        box.innerHTML = quizQuestions.map((item, qIdx) => `
+          <div class="quiz-q" id="qq-${qIdx}">
+            <div style="font-weight:700;">${item.q}</div>
+            <div class="quiz-options">
+              ${item.opts.map((opt, oIdx) => `
+                <label class="quiz-opt">
+                  <input type="radio" name="q-${qIdx}" value="${oIdx}" />
+                  <span>${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+            <div class="feedback" id="qfb-${qIdx}"></div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('quizSubmitBtn').addEventListener('click', () => {
+        let correct = 0;
+        let unanswered = 0;
+        quizQuestions.forEach((item, qIdx) => {
+          const checked = document.querySelector(`input[name="q-${qIdx}"]:checked`);
+          const fb = document.getElementById(`qfb-${qIdx}`);
+          if (!checked) {
+            unanswered++;
+            fb.className = 'feedback bad';
+            fb.innerHTML = `Javob tanlanmadi. To‘g‘ri javob: ${item.opts[item.ans]}. Izoh: ${item.exp}`;
+          } else if (+checked.value === item.ans) {
+            correct++;
+            fb.className = 'feedback ok';
+            fb.innerHTML = `To‘g‘ri! ✓ ${item.exp}`;
+            addXP(`quiz-${qIdx}`, 10);
+          } else {
+            fb.className = 'feedback bad';
+            fb.innerHTML = `Noto‘g‘ri. To‘g‘ri javob: ${item.opts[item.ans]}. Izoh: ${item.exp}`;
+          }
+          typesetTarget(fb);
+        });
+
+        const resBox = document.getElementById('quizResultBox');
+        const pct = Math.round((correct / quizQuestions.length) * 100);
+        resBox.className = pct >= 70 ? 'feedback ok' : 'feedback bad';
+        resBox.innerHTML = `<strong>Yakuniy natija: ${correct} / ${quizQuestions.length} (${pct}%).</strong> ${unanswered > 0 ? `${unanswered} ta savol belgilanmagan. ` : ''}${pct >= 85 ? 'A‘lo daraja! Mavzuni mukammal o‘zlashtirdingiz.' : pct >= 60 ? 'Yaxshi! Xato qilgan savollar izohini ko‘rib chiqing.' : 'Nazariy qism va ishlangan misollarni qayta ko‘rib chiqishni tavsiya qilamiz.'}`;
+        typesetTarget(resBox);
+      });
+
+      document.getElementById('quizResetBtn').addEventListener('click', () => {
+        renderQuiz();
+        document.getElementById('quizResultBox').className = 'feedback';
+        typesetTarget(document.getElementById('quizContainer'));
+      });
+
+      /* =========================================================
+         8. INITIALIZATION
+      ========================================================= */
+      renderMatrixExercises();
+      renderErrorExercises();
+      renderGuidedExercises();
+      renderBankExercises();
+      loadGameRound(0);
+      renderQuiz();
+      updateMasterySummary();
+
+      function initInteractiveModules() {
+        resizeBoardCanvas();
+        updateFormulaPreview();
+        renderViz3D();
+        updateLab();
+        if (window.MathJax && MathJax.typesetPromise) {
+          MathJax.typesetPromise().catch(() => {});
+        }
+      }
+
+      window.__onMathJaxReady = () => {
+        updateFormulaPreview();
+        updateLab();
+      };
+
+      window.addEventListener('load', () => {
+        initInteractiveModules();
+        //Retry Plotly in case defer script finished slightly after
+        setTimeout(() => {
+          renderViz3D();
+          updateLab();
+        }, 350);
+      });
+
+      window.addEventListener('resize', () => {
+        resizeBoardCanvas();
+        if (window.Plotly) {
+          Plotly.Plots.resize('viz3dPlot');
+          Plotly.Plots.resize('lab3dPlot');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
