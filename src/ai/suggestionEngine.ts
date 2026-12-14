@@ -222,7 +222,7 @@ export async function generateSmartSuggestion(
         for (const [otherName, otherVal] of Object.entries(mathContext)) {
           if (otherName === name) continue;
           if (isMatrix(otherVal)) {
-            const [or, oc] = matrixShape(otherVal);
+            const [or, _oc] = matrixShape(otherVal);
             if (cols === or) {
               options.push({ label: `Multiply ${otherName} * ${name} or ${name} * ${otherName}`, expression: `${name} * ${otherName}` });
               break;
